@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw"
-HOSTS = {"www.gov.il", "data.gov.il", "www.cbs.gov.il"}
+HOSTS = {"www.gov.il", "data.gov.il", "www.cbs.gov.il", "naciscdn.org"}
 SMALL = ("xlsx", "json")
 CURL = "/usr/bin/curl" if Path("/usr/bin/curl").exists() else "curl"     # on a Mac the system curl knows the certificate chain of gov.il
 

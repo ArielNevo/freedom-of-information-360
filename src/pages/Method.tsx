@@ -33,6 +33,12 @@ export default function Method() {
         {groups.map((g) => <details key={g} className="fold" open={g === groups[0]}><summary>{g} ({db.metrics.filter((m) => m.group === g).length})</summary><dl className="grid g2" style={{ gap: 12 }}>{db.metrics.filter((m) => m.group === g).map((m) => <div key={m.id} className="card" style={{ padding: '14px 16px' }}><dt><b>{m.name}</b></dt><dd><p>{m.def}</p><p className="small"><b>חישוב:</b> {m.formula}</p><p className="small"><b>שנים:</b> {m.years}</p><p className="small muted">{m.limits}</p><p className="small"><Link to={`/explore?m=${m.id}`}>לפתוח בסייר הנתונים</Link></p></dd></div>)}</dl></details>)}
         <p className="note">מדד השקיפות לפי בחירה מוסבר <Link to="/index">בעמוד שלו</Link>. הוא אינו מדד רשמי.</p>
       </Section>
+      <Section id="research" title="אזור המחקר, התובנות והמפה"><ul className="facts">
+        <li><b>שינוי בשיעור</b> מפורק לשני חלקים: מה השתנה בתוך הרשויות, ומה השתנה רק כי רשויות אחרות קיבלו יותר בקשות. הסכום שווה בדיוק לשינוי.</li>
+        <li><b>השוואה בין קבוצות</b> משתמשת במבחן מאן־ויטני. ״הבדל ברור״ מסומן רק כש־p קטן מ־0.004, כי נבדקים כמה מדדים יחד.</li>
+        <li><b>תובנות</b> נבנות מכללים קבועים. המספרים, השמות ומילות הכיוון מחושבים מהנתונים.</li>
+        <li><b>המפה:</b> גבולות הרשויות ביהודה ושומרון לא פורסמו ב־GovMap. לכן רוב הרשויות שם מסומנות בעיגול, וקו המתאר של האזור הוא להמחשה בלבד.</li>
+        <li><b>מיקום במפה</b> הוא של הרשות שקיבלה את הבקשה. מקום המגורים של המבקשים לא פורסם.</li></ul></Section>
       <Section id="quality" title="בעיות בנתונים" sub="מה מצאנו, מה ההשפעה, ומה נעשה.">
         {cat.data ? <div className="tw" tabIndex={0} role="region" aria-label="דוח איכות הנתונים"><table><caption className="sr">דוח איכות הנתונים</caption><thead><tr><th scope="col">חשיבות</th><th scope="col">תחום</th><th scope="col">מה נמצא</th><th scope="col">ההשפעה</th><th scope="col">מה נעשה</th></tr></thead><tbody>{cat.data.quality.map((x, i) => <tr key={i}><td><span className={`tag ${SEV[x.sev][1]}`}>{SEV[x.sev][0]}</span></td><td>{x.area}</td><td style={{ minWidth: 220 }}>{x.what}</td><td style={{ minWidth: 180 }}>{x.effect}</td><td style={{ minWidth: 180 }}>{x.how}</td></tr>)}</tbody></table></div> : <Loading what="הדוח" error={cat.error} retry={cat.retry} />}
       </Section>

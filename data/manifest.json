@@ -1069,7 +1069,7 @@
   "size":370651,
   "sha256":"5c7fc1648eff672fc2466459a18890ec6858cdd673414a13d1fa62b60aca4484",
   "status":"בשימוש",
-  "note":"שמות באנגלית ונקודות מיקום"
+  "note":"מחוז של כל רשות, שמות באנגלית ונקודות מיקום"
  },
  {
   "source_id":"govmap-authorities",
@@ -1086,5 +1086,37 @@
   "sha256":"1c6f07c57039e2bb913cb466c7e29a9e06ce35dc7db20d830450dd43d9596733",
   "status":"בשימוש",
   "note":"הגבולות פושטו לתצוגה בלבד"
+ },
+ {
+  "source_id":"cbs-statisticalareas_2020_demography.gdb",
+  "file":"cbs/statisticalareas_2020_demography.gdb.zip",
+  "title":"שכבת אזורים סטטיסטיים, 2020",
+  "source_type":"נתוני רקע",
+  "publisher":"הלשכה המרכזית לסטטיסטיקה",
+  "reporting_year":2020,
+  "download_url":"https://www.cbs.gov.il/he/Documents/statisticalareas_2020_demography.gdb.zip",
+  "source_url":"https://www.cbs.gov.il/he/Pages/geo-layers.aspx",
+  "downloaded_at":"2026-12-16",
+  "file_format":"zip",
+  "size":8730587,
+  "sha256":"ef0bb63fc504dd58d6bd088d4b79d93a8211997278d9a3fe3e3a8cf998b94b62",
+  "status":"בשימוש",
+  "note":"השטח של חמש הערים והמועצות הגדולות ביהודה ושומרון, כי גבולות השיפוט שם אינם בקובץ של GovMap"
+ },
+ {
+  "source_id":"naturalearth-ne_10m_admin_0_map_units",
+  "file":"naturalearth/ne_10m_admin_0_map_units.zip",
+  "title":"קווי מתאר גאוגרפיים",
+  "source_type":"נתוני רקע",
+  "publisher":"Natural Earth, נחלת הכלל",
+  "reporting_year":null,
+  "download_url":"https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_map_units.zip",
+  "source_url":"https://www.naturalearthdata.com/",
+  "downloaded_at":"2026-12-16",
+  "file_format":"zip",
+  "size":5003719,
+  "sha256":"45bebe2aaf8bf42b9daf4428594925bcb11eabd32fe9dc6e0acf681438053eb5",
+  "status":"בשימוש",
+  "note":"רקע בלבד: קו המתאר של יהודה ושומרון, להמחשה"
  }
 ]

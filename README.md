@@ -16,6 +16,8 @@
 | תלונות והכרזות על הפרה | 2,138 · 434 |
 | תשובות שפורסמו | 15,781 |
 
+יש גם [אזור מחקר](https://arielnevo.github.io/freedom-of-information-360/#/research) עם תשעה כלי ניתוח וקובץ מחקר להורדה, [תובנות מהנתונים](https://arielnevo.github.io/freedom-of-information-360/#/insights) ומפה של כל הארץ, כולל יהודה ושומרון.
+
 אפשר להוריד הכול כ־CSV או כ־Parquet מהתיקייה [`public/downloads`](public/downloads).
 
 ## הרצה

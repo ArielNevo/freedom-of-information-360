@@ -3,6 +3,7 @@ import { BarCard, Lines, Shares } from '../components/Chart';
 import { BodyPicker, Section, Seg, Stat, usePageTitle, useQuery } from '../components/ui';
 import { BANDS, groundLabel, LATEST, OUT, SECTOR, useDb, type Db } from '../lib/data';
 import { delta, fmt, int } from '../lib/format';
+import { insights } from '../lib/insights';
 import { value } from '../lib/metrics';
 import type { NatRow, Sector } from '../lib/types';
 
@@ -33,6 +34,7 @@ function facts(db: Db, sec: Sector) {
 export default function Home() {
   usePageTitle('');
   const db = useDb(), go = useNavigate(), [q, set] = useQuery({ s: 'gov' }), sec = q.s as Sector, N = db.national[sec], gov = db.national.gov.at(-1)!, loc = db.national.local.at(-1)!;
+  const found = insights(db), shown = ['stopped', 'late', 'load', 'js'].map((id) => found.find((i) => i.id === id)!);
   const long = longSeries(db), lastG = [...N].reverse().find((r) => r.g), top = db.bodies.filter((b) => b.sector === sec).map((b) => ({ b, v: db.fact(b.id, LATEST)?.r ?? null })).filter((x) => x.v != null).sort((a, b) => b.v! - a.v!).slice(0, 12);
   return (
     <>
@@ -71,9 +73,12 @@ export default function Home() {
           <BarCard title={`לאן הוגשו הכי הרבה בקשות ב־${LATEST}?`} sub="12 הרשויות הראשונות" file={`top-${sec}`} unit="count" rows={top.map(({ b, v }) => ({ key: b.id, label: b.short ?? b.name, to: `/authority/${b.id}`, v, small: `${fmt(value(db, 'given', b.id, LATEST)?.v, 'pct')} נענו במידע`.replace('— נענו במידע', 'אין פילוח של התוצאות') }))} />
           {lastG?.g && <BarCard title={`למה דחו בקשות ב־${lastG.y}?`} sub="מספר הפעמים שצוינה כל עילה" file={`grounds-${sec}`} unit="count" lab="260px" rows={lastG.g.filter(([g]) => g !== '?').slice(0, 10).map(([g, v]) => ({ key: g, label: groundLabel(g, db), v, to: g === 'other' ? undefined : `/refusals?s=${sec}&g=${encodeURIComponent(g)}` }))} note="לפי ארבע העילות המובילות בכל רשות. בקשה אחת יכולה להידחות בכמה עילות, ולכן הסכום גדול ממספר הבקשות שנדחו." />}
         </div>
+        <Section title="תובנות מהנתונים" sub={<>ממצאים שחושבו מהנתונים, עם המגבלות של כל אחד. <Link to="/insights">לכל התובנות</Link> · <Link to="/research">לכלים של אזור המחקר</Link></>}>
+          <div className="grid g4">{shown.map((i) => <Link key={i.id} className="card find-card" to={`/insights?n=${encodeURIComponent(i.theme)}`}><span className="kicker">{i.theme}</span><h3>{i.title}</h3></Link>)}</div>
+        </Section>
         <Section title="שאלות שאפשר לענות עליהן כאן">
           <div className="chips">{[
-            ['אילו משרדים השתפרו השנה?', '/explore?r=body&c=year&m=t30&s=gov&top=15'], ['איך נראה המענה לפי אשכול חברתי־כלכלי?', '/explore?r=cluster&m=given,t30,per10k&s=local'], ['מי דוחה יותר מהצפוי?', '/lab?t=outliers&m=refused'],
+            ['אילו משרדים השתפרו השנה?', '/explore?r=body&c=year&m=t30&s=gov&top=15'], ['איך נראה המענה לפי אשכול חברתי־כלכלי?', '/explore?r=cluster&m=given,t30,per10k&s=local'], ['מי דוחה יותר מהצפוי?', '/lab?t=outliers&m=refused'], ['מי הגדיל את מספר הבקשות?', '/research?t=change&s=gov'], ['איך נראה המענה ביהודה ושומרון?', `/local?d=${encodeURIComponent('אזור יהודה והשומרון')}&m=t30`], ['איך מכינים קובץ למחקר?', '/research?t=file'],
             ['על מה מתלוננים?', '/complaints'], ['מה פסקו בעתירות?', '/court?v=verdicts'], ['אילו רשויות מקומיות לא דיווחו?', '/local?m=report'], ['איך נוצר כל מספר?', '/method']].map(([t, to]) => <Link key={t} to={to} className="chip">{t}</Link>)}</div>
         </Section>
       </div>

@@ -251,6 +251,21 @@ footer.site img{height:44px;width:auto;margin-bottom:10px}
 .prose{display:grid;gap:12px;max-width:76ch}
 .prose ul{list-style:disc;padding-inline-start:22px;display:grid;gap:5px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* findings */
+@media(max-width:560px){.chips.start{flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 8px;margin-inline:-3px}.chips.start>*{flex:none}}
+.insight{display:flex;flex-direction:column;gap:12px}
+.insight .kicker{margin:0}
+.insight h3{font-size:1.16rem;line-height:1.4;margin-top:-6px}
+.insight dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;padding-top:12px;border-top:1px solid var(--line);color:var(--ink-2)}
+.insight dt{font-weight:700;white-space:nowrap}.insight dd{margin:0}
+.insight>.row{margin-top:auto}
+@media(min-width:861px){.grid.g2>.insight:last-child:nth-child(odd){grid-column:1/-1}}
+.insight-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px}
+.find-card{display:block;text-decoration:none;color:var(--ink);border-top:4px solid var(--gold)}
+.find-card h3{font-size:1.02rem;line-height:1.45}
+.find-card:hover{border-color:var(--blue)}
+fieldset.card{margin:0}
+@media(max-width:860px){.insight-line{grid-template-columns:minmax(0,1fr)}}
 @media(forced-colors:active){.stack i,.bars .trk i,.legend i,.sw{forced-color-adjust:none}}
 @media print{.top,.bar,.acts,footer.site,.tools{display:none!important}.card,.hit{box-shadow:none;break-inside:avoid}.tw{max-height:none;overflow:visible}body{background:#fff}}
 

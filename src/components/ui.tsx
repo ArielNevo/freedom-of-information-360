@@ -117,3 +117,10 @@ export function ShareButton() {
   const [ok, set] = useState(false);
   return <button type="button" className="btn mini" onClick={() => navigator.clipboard.writeText(location.href).then(() => { set(true); setTimeout(() => set(false), 2200); }, () => prompt('הקישור לתצוגה הזו', location.href))}><span aria-live="polite">{ok ? 'הקישור הועתק' : 'העתקת קישור'}</span></button>;
 }
+
+/** a line that a researcher can paste into a paper: what, which years, which version of the data and the address of this exact view */
+export function citation(what: string, years: string) { return `חופש המידע 360, "${what}", נתוני ${years}, גרסת נתונים ${__DATA_V__} (${__BUILT__}). ${location.href}`; }
+export function Cite({ what, years }: { what: string; years: string }) {
+  const [ok, set] = useState(false), text = () => citation(what, years);
+  return <button type="button" className="btn mini" onClick={() => navigator.clipboard.writeText(text()).then(() => { set(true); setTimeout(() => set(false), 2200); }, () => prompt('הציטוט', text()))}><span aria-live="polite">{ok ? 'הציטוט הועתק' : 'העתקת ציטוט'}</span></button>;
+}

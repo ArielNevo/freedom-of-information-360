@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const SCREENS = ['/', '/authorities', '/authority/israel-police', '/authority/tel-aviv-yafo', '/compare?ids=ministry-of-health,ministry-of-education,haifa', '/explore', '/explore?r=cluster&c=outcome', '/times', '/refusals', '/complaints', '/complaints?v=viol', '/court', '/court?v=library&q=פרטיות', '/answers', '/answers?q=מצלמות', '/local', '/local?m=report', '/index', '/lab', '/lab?t=changes', '/lab?t=trends', '/lab?t=corr', '/lab?t=pareto', '/lab?t=clusters', '/lab?t=season', '/lab?t=words', '/data', '/method', '/about', '/nothing-here'];
+const SCREENS = ['/', '/authorities', '/authority/israel-police', '/authority/tel-aviv-yafo', '/compare?ids=ministry-of-health,ministry-of-education,haifa', '/explore', '/explore?r=cluster&c=outcome', '/times', '/refusals', '/complaints', '/complaints?v=viol', '/court', '/court?v=library&q=פרטיות', '/answers', '/answers?q=מצלמות', '/local', '/local?m=report', '/index', '/lab', '/lab?t=changes', '/lab?t=trends', '/lab?t=corr', '/lab?t=pareto', '/lab?t=clusters', '/lab?t=season', '/lab?t=words', '/local?l=districts', `/local?d=${encodeURIComponent('אזור יהודה והשומרון')}`, '/insights', '/research', '/research?t=change&s=gov', '/research?t=change&m=t30', '/research?t=duel', '/research?t=place', '/research?t=load', '/research?t=money', '/research?t=topics', '/research?t=report', '/research?t=file', '/data', '/method', '/about', '/nothing-here'];
 const open = async (page: Page, path: string) => { await page.goto(`/#${path}`); await expect(page.locator('main h1')).toBeVisible(); await page.waitForLoadState('networkidle'); await expect(page.locator('.load')).toHaveCount(0, { timeout: 20_000 }); };
 function watch(page: Page) { const bad: string[] = []; page.on('pageerror', (e) => bad.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') bad.push(m.text()); }); page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', ''].includes(u.hostname)) bad.push(`outside request: ${r.url()}`); }); return bad; }
 
@@ -55,3 +55,19 @@ test('the choice of dark mode is kept', async ({ page }) => {
   await page.locator('header button[aria-label*="תצוגה"]').first().click(); const b = await t(); expect(b).not.toBe(a); await page.reload(); expect(await t()).toBe(b);
 });
 test('the accessibility statement opens', async ({ page }) => { const r = await page.goto('/accessibility.html'); expect(r!.ok()).toBe(true); await expect(page.locator('h1')).toHaveText('הצהרת נגישות'); });
+
+test('the filter of the research area stays when the tool changes', async ({ page }) => {
+  await open(page, '/research?s=local'); await page.getByRole('combobox', { name: 'מחוז', exact: true }).selectOption('הצפון'); await page.getByRole('button', { name: 'מי לא דיווח', exact: true }).click();
+  await expect(page).toHaveURL(/t=report/); await expect(page.getByRole('combobox', { name: 'מחוז', exact: true })).toHaveValue('הצפון'); await expect(page.locator('main tbody tr').first()).toContainText('הצפון');
+});
+test('a research file has the chosen fields and a codebook', async ({ page }) => {
+  await open(page, '/research?t=file&s=gov'); const box = page.getByLabel('מספר העובדים'); await box.click(); await expect(box).toBeChecked(); await expect(page.locator('main table thead')).toContainText('מספר העובדים');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'הורדת Excel עם מילון' }).click()]); expect(d.suggestedFilename()).toBe('foi-research.xlsx');
+});
+test('a cell of the district table lists its authorities', async ({ page }) => {
+  await open(page, '/research?t=place'); await page.getByRole('button', { name: /^אזור יהודה והשומרון, סך הכול/ }).click(); await expect(page.getByRole('heading', { name: /אזור יהודה והשומרון, סך הכול: 24 רשויות/ })).toBeVisible(); await expect(page.getByRole('link', { name: 'אריאל', exact: true })).toBeVisible();
+});
+test('every finding leads to a screen that opens', async ({ page }) => {
+  await open(page, '/insights'); const to = [...new Set(await page.locator('.insight .row a').evaluateAll((a) => a.map((x) => x.getAttribute('href')!)))]; expect(to.length).toBeGreaterThan(15);
+  for (const h of to) { await open(page, h.replace(/^#/, '')); await expect(page.locator('main h1')).not.toHaveText(/לא נמצא|השתבש/); }
+});

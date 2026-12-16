@@ -2,7 +2,7 @@
 
 # מרשם המקורות
 
-68 קבצים. הרשימה המלאה, עם טביעת אצבע (SHA-256) לכל קובץ, נמצאת ב־`data/manifest.json`.
+70 קבצים. הרשימה המלאה, עם טביעת אצבע (SHA-256) לכל קובץ, נמצאת ב־`data/manifest.json`.
 
 כדי להוריד את הקבצים שוב ולבדוק אם השתנו: `python pipeline/fetch.py --check`.
 
@@ -74,5 +74,7 @@
 | `datagov/municipal_authorities.json` | רשימת הרשויות המקומיות | משרד הפנים |  | בשימוש | [קובץ](https://data.gov.il/api/3/action/datastore_search?resource_id=c4916937-f5d3-4295-a22e-88a1af5cde6a) · [דף](https://data.gov.il/) | `a1fe6fd2c27a` |
 | `collectors/govil_collectors.json` | מאגר התשובות, מאגר פסקי הדין ורשימת הממונים באתר gov.il | היחידה הממשלתית לחופש המידע | 2000–2026 | בשימוש, ללא שמות הממונים. נאסף מהתצוגה הציבורית של שלושת המאגרים | [דף](https://www.gov.il/he/Departments/DynamicCollectors/repository-of-answers) | `91fb649114da` |
 | `cbs/p_libud_24.xlsx` | הרשויות המקומיות בישראל, 2024 | הלשכה המרכזית לסטטיסטיקה | 2024 | בשימוש. אוכלוסייה 2024; אשכול חברתי־כלכלי לפי מדד 2021 | [קובץ](https://www.cbs.gov.il/he/publications/doclib/2019/hamakomiot1999_2017/p_libud_24.xlsx) · [דף](https://www.cbs.gov.il/) | `8ed35f0c623d` |
-| `cbs/bycode2024.xlsx` | קובץ היישובים, 2024 | הלשכה המרכזית לסטטיסטיקה | 2024 | בשימוש. שמות באנגלית ונקודות מיקום | [קובץ](https://www.cbs.gov.il/he/publications/doclib/2019/ishuvim/bycode2024.xlsx) · [דף](https://www.cbs.gov.il/) | `5c7fc1648eff` |
+| `cbs/bycode2024.xlsx` | קובץ היישובים, 2024 | הלשכה המרכזית לסטטיסטיקה | 2024 | בשימוש. מחוז של כל רשות, שמות באנגלית ונקודות מיקום | [קובץ](https://www.cbs.gov.il/he/publications/doclib/2019/ishuvim/bycode2024.xlsx) · [דף](https://www.cbs.gov.il/) | `5c7fc1648eff` |
 | `govmap/authorities.json` | גבולות שיפוט של הרשויות המקומיות | המרכז למיפוי ישראל, דרך GovMap |  | בשימוש. הגבולות פושטו לתצוגה בלבד | [דף](https://www.govmap.gov.il/) | `1c6f07c57039` |
+| `cbs/statisticalareas_2020_demography.gdb.zip` | שכבת אזורים סטטיסטיים, 2020 | הלשכה המרכזית לסטטיסטיקה | 2020 | בשימוש. השטח של חמש הערים והמועצות הגדולות ביהודה ושומרון, כי גבולות השיפוט שם אינם בקובץ של GovMap | [קובץ](https://www.cbs.gov.il/he/Documents/statisticalareas_2020_demography.gdb.zip) · [דף](https://www.cbs.gov.il/he/Pages/geo-layers.aspx) | `ef0bb63fc504` |
+| `naturalearth/ne_10m_admin_0_map_units.zip` | קווי מתאר גאוגרפיים | Natural Earth, נחלת הכלל |  | בשימוש. רקע בלבד: קו המתאר של יהודה ושומרון, להמחשה | [קובץ](https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_map_units.zip) · [דף](https://www.naturalearthdata.com/) | `45bebe2aaf8b` |

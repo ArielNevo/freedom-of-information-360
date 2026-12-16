@@ -19,7 +19,10 @@ export const setDb = (d: Db) => { db = d; };
 export const useDb = () => db!;
 export const LATEST = 2025;
 
-type Files = { cases: Cases; complaints: Complaints; answers: Answers; answers_text: Record<string, string>; catalog: Catalog; geo: { type: string; features: { properties: { name: string; short: string }; geometry: unknown }[]; points: Record<string, [number, number]> } };
+type Shapes = { type: string; features: { properties: { name: string; short: string }; geometry: { type: string; coordinates: unknown } }[] };
+/** `places`: a locality of a regional council: longitude, latitude, name, the council */
+export type Geo = Shapes & { points: Record<string, [number, number]>; places: [number, number, string, string][]; districts: Shapes };
+type Files = { cases: Cases; complaints: Complaints; answers: Answers; answers_text: Record<string, string>; catalog: Catalog; geo: Geo };
 /** loads one file when a screen needs it */
 export function useFile<K extends keyof Files>(name: K | null): { data: Files[K] | null; error: boolean; retry: () => void } {
   const [s, set] = useState<{ data: Files[K] | null; error: boolean }>({ data: null, error: false });

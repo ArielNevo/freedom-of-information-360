@@ -5,6 +5,7 @@ Local authorities come from the official list on data.gov.il, joined to the CBS 
 A name that is not in the table stays as it was written: it is never attached to a body by similarity.
 """
 import re
+from collections import Counter
 
 from common import RAW, REF, clean, load, sheet
 
@@ -40,7 +41,21 @@ def government():
     return out
 
 
+def cbs_districts():
+    """district by authority, from the CBS localities file: by the locality code, and for a regional council by the localities that belong to it.
+
+    The government list of authorities places Akko and Zur Hadassa in Judea and Samaria, and Immanuel in the North. The CBS file does not."""
+    code, council = {}, {}
+    for r in sheet(RAW / "cbs/bycode2024.xlsx", "קובץ יישובים 2024")[1:]:
+        if r[1] is None or not r[4]: continue
+        d = {"אזור יהודה ושומרון": "אזור יהודה והשומרון"}.get(clean(r[4]), clean(r[4]))
+        code[int(r[1])] = d
+        if r[28]: council.setdefault(key(clean(r[28])), Counter())[d] += 1
+    return code, {k: c.most_common(1)[0][0] for k, c in council.items()}
+
+
 def local():
+    by_code, by_council = cbs_districts()
     cbs, head = {}, sheet(RAW / "cbs/p_libud_24.xlsx", "נתונים פיזיים ונתוני אוכלוסייה ")
     for r in head[5:]:
         if r[1] is not None and str(r[1]).strip().isdigit(): cbs[int(r[1])] = r
@@ -60,7 +75,7 @@ def local():
         used.add(slug)
         num = lambda v: float(v) if isinstance(v, (int, float)) else None
         out.append(dict(id=slug, code=code, short=short, name={"עירייה": "עיריית ", "מועצה מקומית": "מועצה מקומית ", "מועצה אזורית": "מועצה אזורית "}[kind] + short,
-                        group=kind, sector="local", district=clean(m["LocalAuthorityDistrict"]) or None, pop=int(r[12]) if r and num(r[12]) else None,
+                        group=kind, sector="local", district=by_code.get(code) or by_council.get(key(short)) or clean(m["LocalAuthorityDistrict"]) or None, pop=int(r[12]) if r and num(r[12]) else None,
                         cluster=int(b[5]) if b and num(b[5]) else None, cbs_name=clean(r[0]) if r else None, aliases=[clean(m["LocalAuthorityLongName"])]))
     return out
 
