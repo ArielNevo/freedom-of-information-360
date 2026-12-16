@@ -29,8 +29,9 @@ test('finding an authority from the keyboard', async ({ page }) => {
 test('a view of the explorer can be shared and opened again', async ({ page, context }) => {
   await open(page, '/explore');
   await page.getByRole('combobox', { name: 'שורות' }).selectOption('district'); await page.getByRole('combobox', { name: 'עמודות' }).selectOption('year');
-  const url = page.url(), text = await page.locator('main table').first().innerText(); expect(url).toContain('district');
-  const p2 = await context.newPage(); await p2.goto(url); await expect(p2.locator('main table').first()).toBeVisible(); expect(await p2.locator('main table').first().innerText()).toBe(text);
+  await expect(page).toHaveURL(/district/); await expect(page.locator('main table').first()).toContainText('2018'); // the table follows the address a moment later
+  const url = page.url(), text = await page.locator('main table').first().innerText();
+  const p2 = await context.newPage(); await p2.goto(url); await expect(p2.locator('main table').first()).toContainText('2018'); expect(await p2.locator('main table').first().innerText()).toBe(text);
 });
 test('a filter in the search changes the list to the number it promised', async ({ page }) => {
   await open(page, '/complaints'); await open(page, '/court?q=מצלמות');

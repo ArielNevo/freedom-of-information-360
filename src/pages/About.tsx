@@ -1,5 +1,14 @@
 import { Link } from 'react-router-dom';
+import CdoLogo from '../components/CdoLogo';
 import { Ext, PageHead, Section, usePageTitle } from '../components/ui';
+
+const PROJECTS: [string, string, string][] = [
+  ['justice-atlas-public', 'משרד המשפטים בנתונים', 'מה המשרד עושה, ממי הוא בנוי וכמה הוא מטפל בכל שנה, עם מקור ליד כל מספר.'],
+  ['land-registry-decisions', 'שאלו את הטאבו', 'פסקי דין של המפקחים על המקרקעין, עררים, נהלים וחוקי מקרקעין, בחיפוש בשפה חופשית.'],
+  ['government-appraiser-decisions', 'מאגר השמאי הממשלתי', 'הכרעות, מקדמים, קווים מנחים וסקרים של השמאי הממשלתי, עם חיפוש ומפה.'],
+  ['judges-ombudsman-decisions', 'שאלו את הנציבות', 'החלטות, חוות דעת ודוחות שנתיים של נציבות תלונות הציבור על שופטים.'],
+  ['legal-counsel-legislation', 'ייעוץ וחקיקה, מאגר פתוח', 'חיפוש אחד בחוות דעת, בהנחיות היועצת המשפטית לממשלה, בעמדות לבתי המשפט ובתזכירי חוק.'],
+];
 
 export default function About() {
   usePageTitle('על האתר');
@@ -24,14 +33,26 @@ export default function About() {
           <li>נתקלת בפרט אישי שלא צריך להופיע? אפשר <Ext href="https://github.com/ArielNevo/freedom-of-information-360/issues">לפתוח פנייה</Ext>, בלי לכתוב בה את הפרט עצמו, והוא יוסר.</li>
         </ul>
       </Section>
-      <Section title="יחידת ה־CDO · משרד המשפטים">
-        <div className="card" style={{ display: 'flex', gap: 22, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-          <img src="./media/cdo-logo-sm.png" alt="סמל יחידת ה־CDO" width={84} height={84} style={{ objectFit: 'contain' }} />
-          <div style={{ flex: '1 1 320px' }}>
-            <p>יחידת ה־CDO, ראשי תיבות של Chief Data Officer, אחראית במשרד המשפטים על תחום הנתונים והבינה המלאכותית. הנושאים המרכזיים שהיחידה מובילה הם ניהול מבוסס נתונים, מדידה, אנליטיקה מתקדמת ובינה מלאכותית. מטרתה המרכזית של יחידת ה־CDO היא לסייע בהגנה על הזכויות של אזרחי מדינת ישראל תוך שימוש בדאטה וב־AI, ובהתמקדות ביצירת אימפקט.</p>
-            <p style={{ marginTop: 10 }}>הפרויקט פותח והובל על ידי יחידת ה־CDO, ברוח הגישה human-centered intelligence: מנתונים לתובנה, מתובנה להחלטה ומהחלטה להשפעה.</p>
+      <Section title="איך נבנה הפרויקט?">
+        <p>הפרויקט נבנה בסיוע מודלי שפה מתקדמים, ולכן מוצע לתקף כל נתון במידע המקורי. מודלי השפה סייעו בכתיבת הקוד, בעיבוד הקבצים ובניסוח ההסברים. באתר עצמו אין מודל שפה: המספרים מחושבים מתוך <Link to="/data">קובצי המקור</Link>, ובעמוד <Link to="/method">השיטה</Link> כתוב איך.</p>
+      </Section>
+      <Section title="יחידת ה־CDO · משרד המשפטים" id="cdo">
+        <div className="card unit">
+          <CdoLogo />
+          <div>
+            <p>יחידת ה־CDO מובילה את תחומי הנתונים והבינה המלאכותית במשרד המשפטים, במטרה לרתום את כוחם להגנה על זכויות אזרחי מדינת ישראל ולשיפור השירות לציבור.</p>
+            <p>היחידה פועלת לקידום ניהול וקבלת החלטות מבוססי נתונים, מדידה והערכת אפקטיביות, אנליטיקה מתקדמת ויישומי בינה מלאכותית, תוך התמקדות ביצירת ערך ציבורי והשפעה ממשית ומדידה.</p>
+            <p>תפיסת הפעולה מבוססת Human-Centered Intelligence: מנתונים לתובנות, מתובנות להחלטות, ומהחלטות להשפעה.</p>
           </div>
         </div>
+        <h3 style={{ margin: '26px 0 4px' }}>עוד פרויקטים שמנגישים מידע לציבור</h3>
+        <p className="small muted" style={{ marginBottom: 12 }}>כולם פיילוטים פתוחים של היחידה, שנבנו מפרסומים פומביים. הם אינם אתרים רשמיים.</p>
+        <ul className="grid g3">{PROJECTS.map(([u, t, d]) => <li key={u} className="card proj"><h4><Ext href={`https://arielnevo.github.io/${u}/`}>{t}</Ext></h4><p>{d}</p></li>)}</ul>
+        <div className="card contact">
+          <div><h3>יש לך רעיון, שאלה או נתון שכדאי להנגיש?</h3><p>אפשר לפנות למנהל היחידה, ד״ר אריאל נבו.</p></div>
+          <a className="btn main" href="mailto:ArielNev@justice.gov.il"><span className="ltr">ArielNev@justice.gov.il</span></a>
+        </div>
+        <p className="small muted" style={{ marginTop: 10 }}>בקשות מידע לפי חוק חופש המידע מגישים לממונה ברשות עצמה, ולא ליחידת ה־CDO.</p>
       </Section>
       <Section title="קוד פתוח"><p>הקוד, הנתונים המעובדים ותהליך העיבוד פתוחים <Ext href="https://github.com/ArielNevo/freedom-of-information-360">ב־GitHub</Ext>. אפשר לבדוק, לתקן ולהציע. <Link to="/method">איך נוצר כל מספר</Link> · <Link to="/data">מקורות והורדה</Link> · <a href="./accessibility.html">הצהרת נגישות</a></p><p className="small muted" style={{ marginTop: 8 }}>האיורים בדף הבית נוצרו בעזרת בינה מלאכותית.</p></Section>
     </div>

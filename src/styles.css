@@ -283,3 +283,46 @@ fieldset.card{margin:0}
 /* the library of the office edition */
 .sheet td.on{background:var(--gold-soft)}.sheet td,.sheet thead th{font-size:.88rem;min-width:104px;max-width:340px;overflow-wrap:break-word}.sheet th:first-child{min-width:48px}
 .md{display:grid;gap:12px;min-width:0}.md>*{min-width:0}.md ul{list-style:disc}.md ol{list-style:decimal}.md ul,.md ol{padding-inline-start:22px;display:grid;gap:5px}.md pre{overflow:auto;background:var(--paper-2);border-radius:8px;padding:12px}.md code{overflow-wrap:anywhere}
+
+/* ---------- the mark of the CDO unit, in motion ---------- */
+.cdo{display:block;overflow:visible;flex:none}
+.cdo .ln{stroke-dasharray:1 1.2;animation:cdo-draw 1.15s cubic-bezier(.6,.02,.2,1) var(--at,0s) both}
+.cdo .lk{animation-duration:.35s}
+.cdo .bar{transform-box:fill-box;transform-origin:50% 100%;animation:cdo-rise .95s cubic-bezier(.16,1,.3,1) var(--at,0s) both}
+.cdo .nd{transform-box:fill-box;transform-origin:50% 50%;animation:cdo-pop .6s cubic-bezier(.3,1.5,.5,1) var(--at,0s) both}
+.cdo .lights{opacity:0}
+.cdo.flow .lights{animation:cdo-in 1s ease 3.2s forwards}
+.cdo .run{stroke-dasharray:.1 1.1;stroke-dashoffset:.1;opacity:.85;filter:blur(1.200px)}
+.cdo.flow .run{animation:cdo-run 6s cubic-bezier(.45,.05,.4,.95) calc(3.4s + var(--w,0s)) infinite}
+.cdo.flow .run.fast{animation:cdo-run 6s cubic-bezier(.5,0,.3,1) 5.600s infinite}
+.cdo.flow .sheen{animation:cdo-sheen 6s ease-in-out 4s infinite}
+.cdo .sheen{transform:translateX(-400px)}
+.cdo .rise{opacity:0}
+.cdo.flow .rise{animation:cdo-up 3s linear calc(3.4s + var(--w,0s)) infinite}
+@keyframes cdo-draw{from{stroke-dashoffset:1.1}to{stroke-dashoffset:0}}
+@keyframes cdo-rise{from{transform:scaleY(0)}to{transform:none}}
+@keyframes cdo-pop{from{transform:scale(0)}to{transform:none}}
+@keyframes cdo-in{to{opacity:1}}
+@keyframes cdo-run{0%{stroke-dashoffset:.1}55%,100%{stroke-dashoffset:-1.05}}
+@keyframes cdo-sheen{0%{transform:translateX(-400px)}60%,100%{transform:translateX(1300px)}}
+@keyframes cdo-up{0%{transform:translateY(0);opacity:0}15%{opacity:.55}80%{opacity:.35}100%{transform:translateY(-430px);opacity:0}}
+:root[data-theme=dark] .cdo .ga0,:root[data-theme=dark] .cdo .gd0{stop-color:#2f6fc4}
+:root[data-theme=dark] .cdo .ga1,:root[data-theme=dark] .cdo .gd1{stop-color:#2b7fe0}
+:root[data-theme=dark] .cdo .gd2,:root[data-theme=dark] .cdo .ge0{stop-color:#2a8af0}
+:root[data-theme=dark] .cdo .n0{fill:#3b80d8}:root[data-theme=dark] .cdo .l0{stroke:#2f78dc}
+.still .cdo,.still .cdo *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.cdo,.cdo *{animation:none!important}}
+.cdologo{display:grid;justify-items:center;gap:12px;text-align:center}
+.cdologo figcaption{display:grid;justify-items:center}
+.cdologo figcaption b{font:900 1.7rem/1.15 var(--sans)}
+.cdologo figcaption span{font-weight:600;font-size:1.02rem;color:var(--ink-2)}
+.cdologo figcaption i{width:150px;height:3px;border-radius:2px;margin:8px 0 6px;background:linear-gradient(90deg,#0b62d2,#12b4ff 55%,#8a1fff)}
+.cdologo figcaption small{font-weight:700;letter-spacing:.12em;color:var(--blue);font-size:.82rem}
+.unit{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:34px;align-items:center;padding:30px}
+.unit p+p{margin-top:12px}
+.unit p:first-child{font-size:1.12rem;font-weight:500;line-height:1.65}
+@media(max-width:760px){.unit{grid-template-columns:1fr;padding:22px}}
+.footlogo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footlogo b{display:block;font:800 1.08rem/1.2 var(--sans)}.footlogo span{font-size:.86rem;color:var(--muted)}
+.proj h4{font-size:1.04rem;font-weight:700}.proj p{margin-top:6px;font-size:.95rem}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;background:var(--wash)}
