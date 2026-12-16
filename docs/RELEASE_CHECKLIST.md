@@ -1,7 +1,7 @@
 # לפני כל פרסום
 
 - [ ] `python pipeline/fetch.py --check`: האם המקורות השתנו?
-- [ ] `bash pipeline/build_all.sh`: 0 כישלונות
+- [ ] `python pipeline/build_all.py`: 0 כישלונות
 - [ ] לקרוא את השורות החדשות בעתירות ובפסקי הדין ולחפש שמות של אנשים פרטיים
 - [ ] `npm test`
 - [ ] `npm run build` ואחריו `npm run test:e2e`

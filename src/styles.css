@@ -251,6 +251,16 @@ footer.site img{height:44px;width:auto;margin-bottom:10px}
 .prose{display:grid;gap:12px;max-width:76ch}
 .prose ul{list-style:disc;padding-inline-start:22px;display:grid;gap:5px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* measurement */
+.stat b>.tag{display:inline-block;width:fit-content;font-size:1.05rem}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chain>li{border-top:4px solid var(--c1)}.chain>li.goal{border-top-color:var(--gold)}
+.chain h3{margin:8px 0 2px}.chain ul{display:grid;gap:7px;margin-top:10px;font-size:.93rem}
+.chain .miss{color:var(--muted)}
+.cellb{text-align:start}
+.dl{display:grid;gap:0;margin:0}.dl>div{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 18px;padding:10px 0;border-bottom:1px solid var(--line)}.dl>div:last-child{border:0}.dl dt{font-weight:700}.dl dd{margin:0}
+@media(max-width:900px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.chain,.dl>div{grid-template-columns:minmax(0,1fr)}}
 /* findings */
 @media(max-width:560px){.chips.start{flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 8px;margin-inline:-3px}.chips.start>*{flex:none}}
 .insight{display:flex;flex-direction:column;gap:12px}
@@ -270,3 +280,6 @@ fieldset.card{margin:0}
 @media print{.top,.bar,.acts,footer.site,.tools{display:none!important}.card,.hit{box-shadow:none;break-inside:avoid}.tw{max-height:none;overflow:visible}body{background:#fff}}
 
 .fold+.fold{margin-top:10px}.fold+.note{margin-top:14px}
+/* the library of the office edition */
+.sheet td.on{background:var(--gold-soft)}.sheet td,.sheet thead th{font-size:.88rem;min-width:104px;max-width:340px;overflow-wrap:break-word}.sheet th:first-child{min-width:48px}
+.md{display:grid;gap:12px;min-width:0}.md>*{min-width:0}.md ul{list-style:disc}.md ol{list-style:decimal}.md ul,.md ol{padding-inline-start:22px;display:grid;gap:5px}.md pre{overflow:auto;background:var(--paper-2);border-radius:8px;padding:12px}.md code{overflow-wrap:anywhere}

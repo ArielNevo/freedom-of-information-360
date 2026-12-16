@@ -8,7 +8,8 @@ import Home from './pages/Home';
 
 const Authorities = lazy(() => import('./pages/Authorities')), Authority = lazy(() => import('./pages/Authority')), Compare = lazy(() => import('./pages/Compare')), Explore = lazy(() => import('./pages/Explore')),
   Times = lazy(() => import('./pages/Times')), Refusals = lazy(() => import('./pages/Refusals')), Complaints = lazy(() => import('./pages/Complaints')), Court = lazy(() => import('./pages/Court')), Answers = lazy(() => import('./pages/Answers')),
-  Local = lazy(() => import('./pages/Local')), Index = lazy(() => import('./pages/Index')), Lab = lazy(() => import('./pages/Lab')), Research = lazy(() => import('./pages/Research')), Insights = lazy(() => import('./pages/Insights')), Data = lazy(() => import('./pages/Data')), Method = lazy(() => import('./pages/Method')), About = lazy(() => import('./pages/About')), NotFound = lazy(() => import('./pages/NotFound'));
+  Local = lazy(() => import('./pages/Local')), Index = lazy(() => import('./pages/Index')), Lab = lazy(() => import('./pages/Lab')), Research = lazy(() => import('./pages/Research')), Insights = lazy(() => import('./pages/Insights')), Measure = lazy(() => import('./pages/Measure')), Data = lazy(() => import('./pages/Data')), Method = lazy(() => import('./pages/Method')), About = lazy(() => import('./pages/About')), NotFound = lazy(() => import('./pages/NotFound'));
+const Library = __OFFICE__ ? lazy(() => import('./pages/Library')) : null;
 
 class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
   state = { bad: false };
@@ -42,7 +43,9 @@ export default function App() {
               <Route path="/lab" element={<Lab />} />
               <Route path="/research" element={<Research />} />
               <Route path="/insights" element={<Insights />} />
+              <Route path="/measure" element={<Measure />} />
               <Route path="/data" element={<Data />} />
+              {Library && <Route path="/library" element={<Library />} />}
               <Route path="/method" element={<Method />} />
               <Route path="/about" element={<About />} />
               <Route path="*" element={<NotFound />} />

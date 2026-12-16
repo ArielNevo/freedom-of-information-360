@@ -78,7 +78,7 @@ export default function Home() {
         </Section>
         <Section title="שאלות שאפשר לענות עליהן כאן">
           <div className="chips">{[
-            ['אילו משרדים השתפרו השנה?', '/explore?r=body&c=year&m=t30&s=gov&top=15'], ['איך נראה המענה לפי אשכול חברתי־כלכלי?', '/explore?r=cluster&m=given,t30,per10k&s=local'], ['מי דוחה יותר מהצפוי?', '/lab?t=outliers&m=refused'], ['מי הגדיל את מספר הבקשות?', '/research?t=change&s=gov'], ['איך נראה המענה ביהודה ושומרון?', `/local?d=${encodeURIComponent('אזור יהודה והשומרון')}&m=t30`], ['איך מכינים קובץ למחקר?', '/research?t=file'],
+            ['האם החוק משיג את מטרתו?', '/measure'], ['אילו משרדים השתפרו השנה?', '/explore?r=body&c=year&m=t30&s=gov&top=15'], ['איך נראה המענה לפי אשכול חברתי־כלכלי?', '/explore?r=cluster&m=given,t30,per10k&s=local'], ['מי דוחה יותר מהצפוי?', '/lab?t=outliers&m=refused'], ['מי הגדיל את מספר הבקשות?', '/research?t=change&s=gov'], ['איך נראה המענה ביהודה ושומרון?', `/local?d=${encodeURIComponent('אזור יהודה והשומרון')}&m=t30`], ['איך מכינים קובץ למחקר?', '/research?t=file'],
             ['על מה מתלוננים?', '/complaints'], ['מה פסקו בעתירות?', '/court?v=verdicts'], ['אילו רשויות מקומיות לא דיווחו?', '/local?m=report'], ['איך נוצר כל מספר?', '/method']].map(([t, to]) => <Link key={t} to={to} className="chip">{t}</Link>)}</div>
         </Section>
       </div>

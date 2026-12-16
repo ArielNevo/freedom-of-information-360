@@ -44,7 +44,7 @@ npm run test:e2e     # כל המסכים בדפדפן, כולל נגישות. צ
 ```bash
 pip install -r pipeline/requirements.txt
 python pipeline/fetch.py
-bash pipeline/build_all.sh
+python pipeline/build_all.py
 ```
 
 שני מקורות אינם ניתנים להורדה בכתובת ישירה ונאספו מהדפדפן: מאגר התשובות של gov.il וגבולות הרשויות מ־GovMap.

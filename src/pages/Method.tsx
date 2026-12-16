@@ -33,6 +33,11 @@ export default function Method() {
         {groups.map((g) => <details key={g} className="fold" open={g === groups[0]}><summary>{g} ({db.metrics.filter((m) => m.group === g).length})</summary><dl className="grid g2" style={{ gap: 12 }}>{db.metrics.filter((m) => m.group === g).map((m) => <div key={m.id} className="card" style={{ padding: '14px 16px' }}><dt><b>{m.name}</b></dt><dd><p>{m.def}</p><p className="small"><b>חישוב:</b> {m.formula}</p><p className="small"><b>שנים:</b> {m.years}</p><p className="small muted">{m.limits}</p><p className="small"><Link to={`/explore?m=${m.id}`}>לפתוח בסייר הנתונים</Link></p></dd></div>)}</dl></details>)}
         <p className="note">מדד השקיפות לפי בחירה מוסבר <Link to="/index">בעמוד שלו</Link>. הוא אינו מדד רשמי.</p>
       </Section>
+      <Section id="measure" title="מדידת אפקטיביות"><ul className="facts">
+        <li>המסך <Link to="/measure">מדידת אפקטיביות</Link> מפריד בין מדידת הכלי (מה הרשויות עשו) לבין מדידת היעד (מה הציבור קיבל).</li>
+        <li>יעד מופיע רק כשהחוק קובע חובה. אין באתר יעדים ממשלתיים ואין תחזיות. התרחישים מבוססים על שנים שכבר היו בכל רשות.</li>
+        <li>מצב, שינוי וחוזק הנתון מוצגים בנפרד. ״השתפר״ ו״נחלש״ מתארים שינוי שנצפה, ולא את מה שגרם לו.</li>
+      </ul></Section>
       <Section id="research" title="אזור המחקר, התובנות והמפה"><ul className="facts">
         <li><b>שינוי בשיעור</b> מפורק לשני חלקים: מה השתנה בתוך הרשויות, ומה השתנה רק כי רשויות אחרות קיבלו יותר בקשות. הסכום שווה בדיוק לשינוי.</li>
         <li><b>השוואה בין קבוצות</b> משתמשת במבחן מאן־ויטני. ״הבדל ברור״ מסומן רק כש־p קטן מ־0.004, כי נבדקים כמה מדדים יחד.</li>

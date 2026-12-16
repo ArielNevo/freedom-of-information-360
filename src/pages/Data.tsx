@@ -4,6 +4,7 @@ import { Ext, Loading, PageHead, Section, Seg, Select, Stat, Table, usePageTitle
 import { SECTOR, useDb, useFile } from '../lib/data';
 import { dateHe, fmt, int, kb } from '../lib/format';
 import { normalize } from '../search/engine.js';
+import { useLibrary } from '../lib/library';
 import type { Catalog, Sector, Source } from '../lib/types';
 
 export default function Data() {
@@ -17,10 +18,10 @@ export default function Data() {
   );
 }
 function Inner({ c }: { c: Catalog }) {
-  const db = useDb(), [q, set] = useQuery({ t: 'all', q: '', s: 'gov' }), sec = q.s as Sector, types = [...new Set(c.sources.map((s) => s.source_type))], w = normalize(q.q).split(/\s+/).filter(Boolean), [open, setOpen] = useState('');
+  const db = useDb(), [q, set] = useQuery({ t: 'all', q: '', s: 'gov' }), sec = q.s as Sector, types = [...new Set(c.sources.map((s) => s.source_type))], w = normalize(q.q).split(/\s+/).filter(Boolean), [open, setOpen] = useState(''), lib = useLibrary().data;
   const rows = c.sources.filter((s) => (q.t === 'all' || s.source_type === q.t) && w.every((x) => normalize(`${s.title} ${s.file} ${s.publisher} ${s.reporting_year ?? ''}`).includes(x))), years = [...new Set(c.availability.flatMap((a) => Object.keys(a.years)))].sort();
   const cols: Col<Source>[] = [
-    { key: 't', head: 'הקובץ', th: true, sort: (s) => s.title, csv: (s) => s.title, cell: (s) => <><Ext href={s.download_url || s.source_url}>{s.title}</Ext><span className="small muted" style={{ display: 'block' }}>{s.publisher}{s.note ? ` · ${s.note}` : ''}</span></> }, { key: 'y', head: 'שנה', sort: (s) => (s.reporting_year == null ? null : String(s.reporting_year)), cell: (s) => s.reporting_year ?? '—' }, { key: 'k', head: 'סוג', sort: (s) => s.source_type, cell: (s) => s.source_type },
+    { key: 't', head: 'הקובץ', th: true, sort: (s) => s.title, csv: (s) => s.title, cell: (s) => <>{lib?.has(s.file) ? <Link to={`/library?f=${encodeURIComponent(s.file)}`}>{s.title}</Link> : <Ext href={s.download_url || s.source_url}>{s.title}</Ext>}<span className="small muted" style={{ display: 'block' }}>{s.publisher}{s.note ? ` · ${s.note}` : ''}</span></> }, { key: 'y', head: 'שנה', sort: (s) => (s.reporting_year == null ? null : String(s.reporting_year)), cell: (s) => s.reporting_year ?? '—' }, { key: 'k', head: 'סוג', sort: (s) => s.source_type, cell: (s) => s.source_type },
     { key: 'f', head: 'קובץ', sort: (s) => s.file_format, cell: (s) => <span style={{ whiteSpace: 'nowrap' }}>{s.file_format.toUpperCase()} · {kb(s.size)}</span> }, { key: 'd', head: 'הורד', sort: (s) => s.downloaded_at, cell: (s) => dateHe(s.downloaded_at) }, { key: 'st', head: 'שימוש', sort: (s) => s.status, cell: (s) => s.status }, { key: 'u', head: 'דף המקור', csv: (s) => s.source_url, cell: (s) => <Ext href={s.source_url}>לדף</Ext> },
     { key: 'h', head: 'טביעת אצבע', csv: (s) => s.sha256, cell: (s) => <button type="button" className="cellb num small" title="הצגת הטביעה המלאה" aria-expanded={open === s.source_id} onClick={() => setOpen(open === s.source_id ? '' : s.source_id)} style={{ wordBreak: 'break-all', maxWidth: 190, textAlign: 'start', whiteSpace: open === s.source_id ? 'normal' : 'nowrap' }}>{open === s.source_id ? s.sha256 : `${s.sha256.slice(0, 10)}…`}</button> }];
   return (

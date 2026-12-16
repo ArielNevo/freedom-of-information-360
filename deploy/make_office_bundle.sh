@@ -1,25 +1,29 @@
 #!/bin/bash
 # Build the folder that is moved to the office. Usage: bash deploy/make_office_bundle.sh [target]
 # Needs a committed repository, data/raw next to it, and internet for the offline packages.
+# NO_DATA=1 builds it without the source files and the library (used by the automatic check, which has no source files).
 set -e
 cd "$(dirname "$0")/.."
 OUT="${1:-../office-deployment}"
 [ -z "$(git status --porcelain)" ] || { echo "יש שינויים שלא נשמרו ב-git"; exit 1; }
 mkdir -p "$OUT"/{app,server,source,data,offline,docs}
 OUT="$(cd "$OUT" && pwd)"
-npm run build
-rsync -a --delete dist/ "$OUT/app/"; cp deploy/office/web.config "$OUT/app/"
-cp deploy/office/{web.config,nginx.conf,Dockerfile,serve.mjs,start-windows.ps1} "$OUT/server/"
+npm run build:office
+rsync -a --delete dist-office/ "$OUT/app/"; cp deploy/office/web.config "$OUT/app/"
+PY="${PYTHON:-../.venv/bin/python}"
+[ -n "$NO_DATA" ] || "$PY" -W ignore pipeline/build_library.py "$OUT/app"
+cp deploy/office/{web.config,nginx.conf,Dockerfile,serve.mjs,start-windows.ps1,verify.ps1} "$OUT/server/"; cp deploy/office/start.cmd "$OUT/"
 cp deploy/office/README.md "$OUT/README.md"
 git archive --format=tar HEAD | tar -x -C "$OUT/source"
 git bundle create "$OUT/source/repo.bundle" --all
-rsync -a --delete --exclude .DS_Store data/ "$OUT/data/"
+# left out: pages of an error that were saved under the name of a file, and two old files that nothing reads
+[ -n "$NO_DATA" ] || rsync -a --delete --delete-excluded --exclude .DS_Store --exclude '*.try' --exclude cbs/bycode2021.xlsx --exclude cbs/bycode2023.xlsx --exclude cbs/p_libud_23.xlsx data/ "$OUT/data/"
 rsync -a --delete docs/ "$OUT/docs/"
 if [ -z "$SKIP_OFFLINE" ]; then
   T="$(mktemp -d)"; cp package.json package-lock.json "$T/"
   for os in win32 linux; do (cd "$T" && rm -rf node_modules && npm ci --ignore-scripts --no-audit --no-fund --os=$os --cpu=x64 --libc=glibc --cache "$OUT/offline/npm-cache" >/dev/null); done
   rm -rf "$T" "$OUT/offline/npm-cache/_logs"
-  "${PYTHON:-../.venv/bin/python}" -m pip download -q --only-binary=:all: --platform win_amd64 --python-version 3.13 -d "$OUT/offline/python-wheels" -r pipeline/requirements.txt
+  for os in "--platform win_amd64" "--platform manylinux2014_x86_64 --platform manylinux_2_28_x86_64"; do "$PY" -m pip download -q --only-binary=:all: $os --python-version 3.13 -d "$OUT/offline/python-wheels" -r pipeline/requirements.txt; done
 fi
-(cd "$OUT" && find . -type f ! -name MANIFEST.sha256 ! -name .DS_Store -print0 | sort -z | xargs -0 shasum -a 256 > MANIFEST.sha256)
+(cd "$OUT" && find . -type f ! -name MANIFEST.sha256 ! -name .DS_Store -print0 | LC_ALL=C sort -z | xargs -0 shasum -a 256 > MANIFEST.sha256)
 du -sh "$OUT"/* ; echo "מוכן: $OUT"
