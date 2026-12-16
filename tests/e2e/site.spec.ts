@@ -1,0 +1,57 @@
+import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const SCREENS = ['/', '/authorities', '/authority/israel-police', '/authority/tel-aviv-yafo', '/compare?ids=ministry-of-health,ministry-of-education,haifa', '/explore', '/explore?r=cluster&c=outcome', '/times', '/refusals', '/complaints', '/complaints?v=viol', '/court', '/court?v=library&q=פרטיות', '/answers', '/answers?q=מצלמות', '/local', '/local?m=report', '/index', '/lab', '/lab?t=changes', '/lab?t=trends', '/lab?t=corr', '/lab?t=pareto', '/lab?t=clusters', '/lab?t=season', '/lab?t=words', '/data', '/method', '/about', '/nothing-here'];
+const open = async (page: Page, path: string) => { await page.goto(`/#${path}`); await expect(page.locator('main h1')).toBeVisible(); await page.waitForLoadState('networkidle'); await expect(page.locator('.load')).toHaveCount(0, { timeout: 20_000 }); };
+function watch(page: Page) { const bad: string[] = []; page.on('pageerror', (e) => bad.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') bad.push(m.text()); }); page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', ''].includes(u.hostname)) bad.push(`outside request: ${r.url()}`); }); return bad; }
+
+for (const [name, width, height, scheme] of [['desktop', 1280, 900, 'light'], ['phone', 375, 812, 'light'], ['narrow dark', 320, 700, 'dark']] as const) {
+  test.describe(name, () => {
+    test.use({ viewport: { width, height }, colorScheme: scheme });
+    for (const path of SCREENS) test(path, async ({ page }) => {
+      const bad = watch(page);
+      await open(page, path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 'sideways scroll').toBeLessThanOrEqual(0);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - Math.ceil(document.querySelector('footer.site')!.getBoundingClientRect().bottom + scrollY)), 'empty space after the footer').toBeLessThan(40);
+      const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(axe.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 4).map((n) => n.target.join(' ')).join(' | ')} ${v.nodes[0].failureSummary?.slice(0, 260)}`)).toEqual([]);
+      expect(bad).toEqual([]);
+      expect(await page.locator('main').innerText()).not.toMatch(/undefined|NaN|\[object|Infinity/);
+    });
+  });
+}
+
+test('finding an authority from the keyboard', async ({ page }) => {
+  await open(page, '/');
+  await page.getByRole('combobox').first().fill('משטרה'); await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/authority\/israel-police/); await expect(page.locator('main h1')).toHaveText('משטרת ישראל'); await expect(page.locator('main')).toContainText('1,525');
+});
+test('a view of the explorer can be shared and opened again', async ({ page, context }) => {
+  await open(page, '/explore');
+  await page.getByRole('combobox', { name: 'שורות' }).selectOption('district'); await page.getByRole('combobox', { name: 'עמודות' }).selectOption('year');
+  const url = page.url(), text = await page.locator('main table').first().innerText(); expect(url).toContain('district');
+  const p2 = await context.newPage(); await p2.goto(url); await expect(p2.locator('main table').first()).toBeVisible(); expect(await p2.locator('main table').first().innerText()).toBe(text);
+});
+test('a filter in the search changes the list to the number it promised', async ({ page }) => {
+  await open(page, '/complaints'); await open(page, '/court?q=מצלמות');
+  const b = page.locator('.facet button').filter({ hasText: 'דחיית הבקשה' }).first(), n = await b.locator('span').last().innerText(); await b.click();
+  await expect(page.getByRole('status').filter({ hasText: 'רשומות' }).locator('b')).toHaveText(n); await expect(page.locator('.hit')).toHaveCount(+n);
+  await page.goBack(); await expect(page).toHaveURL(/complaints/); await expect(page.locator('main h1')).toBeVisible();
+});
+test('the index changes when a weight changes, and comes back', async ({ page }) => {
+  await open(page, '/index'); const first = () => page.locator('main tbody tr').first().innerText(), a = await first();
+  await page.getByLabel('מהירות מענה').fill('0'); await expect(page).toHaveURL(/w=30-0-20-15-10/); await page.getByRole('button', { name: 'חזרה למשקלים' }).click(); await expect.poll(first).toBe(a);
+});
+test('every chart has a table with the same data', async ({ page }) => {
+  await open(page, '/times'); const c = page.locator('figure.chart').first(); await c.getByRole('button', { name: 'טבלה' }).click(); await expect(c.locator('table')).toContainText('2025'); await c.getByRole('button', { name: 'תרשים' }).click(); await expect(c.locator('svg')).toBeVisible();
+});
+test('downloads are real files', async ({ page }) => {
+  await open(page, '/authorities');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'הורדת Excel' }).click()]); expect(d.suggestedFilename()).toMatch(/\.xlsx$/);
+  for (const f of ['authority_year.csv', 'authority_year.parquet', 'petitions.csv']) { const r = await page.request.get(`/downloads/${f}`); expect(r.ok()).toBe(true); expect((await r.body()).length).toBeGreaterThan(10_000); }
+});
+test('the choice of dark mode is kept', async ({ page }) => {
+  await open(page, '/'); const t = () => page.evaluate(() => document.documentElement.dataset.theme), a = await t();
+  await page.locator('header button[aria-label*="תצוגה"]').first().click(); const b = await t(); expect(b).not.toBe(a); await page.reload(); expect(await t()).toBe(b);
+});
+test('the accessibility statement opens', async ({ page }) => { const r = await page.goto('/accessibility.html'); expect(r!.ok()).toBe(true); await expect(page.locator('h1')).toHaveText('הצהרת נגישות'); });

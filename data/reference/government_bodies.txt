@@ -1,0 +1,94 @@
+# slug | canonical name (2025 report) | group | other names seen in the sources, separated by ;
+# Two names are joined only when the official reports themselves carry the history from one name to the next
+# (the next year's file repeats the earlier years' figures under the new name), or when the spelling alone differs.
+# Groups: min ministry, unit affiliated unit, sec security and enforcement, jus justice and registration, hosp general hospital, psy mental health centre, ger geriatric centre
+prime-minister-office | משרד ראש הממשלה | min | רוה"מ; משרד רוה"מ; משרד רה"מ
+ministry-of-justice | משרד המשפטים | min |
+ministry-of-finance | משרד האוצר | min |
+ministry-of-health | משרד הבריאות | min |
+ministry-of-education | משרד החינוך | min |
+ministry-of-interior | משרד הפנים | min |
+ministry-of-transport | משרד התחבורה והבטיחות בדרכים | min | משרד התחבורה; משרד התחבורה ובטיחות בדרכים; משרד התחבורה והתשתיות הלאומיות והבטיחות בדרכים; משרד התחבורה, התשתיות הלאומיות והבטיחות בדרכים
+ministry-of-environmental-protection | המשרד להגנת הסביבה | min | משרד להגנת הסביבה; המשרד להגנה"ס
+ministry-of-national-security | המשרד לביטחון לאומי | min | המשרד לביטחון הפנים; המשרד לבטחון לאומי; המשרד לבטחון הפנים; המשרד לבט"פ; המשרד לביטחון פנים
+ministry-of-defense | משרד הביטחון | min | משרד הבטחון; משהב"ט; משרד הבטיחון
+ministry-of-foreign-affairs | משרד החוץ | min |
+ministry-of-economy | משרד הכלכלה והתעשייה | min | משרד הכלכלה; משרד הכלכלה והתעשיה
+ministry-of-labor | משרד העבודה | min |
+ministry-of-welfare | משרד הרווחה והביטחון החברתי | min | משרד העבודה הרווחה והשירותים החברתיים; משרד העבודה, הרווחה והשירותים החברתיים; משרד הרווחה; משרד הרווחה והשירותים החברתיים; משרד הרווחה והבטחון החברתי; משרד העבודה והרווחה
+ministry-of-agriculture | משרד החקלאות וביטחון המזון | min | משרד החקלאות ופיתוח הכפר; משרד החקלאות; משרד החקלאות ובטחון המזון
+ministry-of-construction-and-housing | משרד הבינוי והשיכון | min | משרד הבינוי והשכון; משרד הבנוי והשיכון; משרד השיכון; משרד הבינוי
+ministry-of-energy | משרד האנרגיה והתשתיות | min | משרד האנרגיה; משרד האנרגיה ותשתיות
+ministry-of-communications | משרד התקשורת | min |
+ministry-of-culture-and-sport | משרד התרבות והספורט | min | משרד התרבות
+ministry-of-tourism | משרד התיירות | min |
+ministry-of-immigrant-absorption | משרד העלייה והקליטה | min | משרד העליה והקליטה; משרד הקליטה; משרד העלייה והקליטה
+ministry-of-religious-services | המשרד לשירותי דת | min |
+ministry-of-innovation-science-technology | משרד החדשנות, המדע והטכנולוגיה | min | משרד המדע והטכנולוגיה; משרד המדע, הטכנולוגיה והחלל; משרד החדשנות המדע והטכנולוגיה; משרד המדע
+ministry-of-diaspora-affairs | משרד התפוצות והמאבק באנטישמיות | min | משרד התפוצות
+ministry-of-social-equality | המשרד לשוויון חברתי וקידום מעמד האישה | min | המשרד לשוויון חברתי; המשרד לשיוויון חברתי
+ministry-of-negev-galilee | משרד הנגב, הגליל והחוסן הלאומי | min | המשרד לפיתוח הפריפריה הנגב והגליל; המשרד לפיתוח הפריפריה, הנגב והגליל; משרד הנגב והגליל והחוסן הלאומי
+ministry-of-jerusalem | משרד ירושלים ומסורת ישראל | min | המשרד לירושלים והמורשת; המשרד לירושלים ומורשת
+ministry-of-heritage | משרד המורשת | min |
+ministry-of-regional-cooperation | המשרד לשיתוף פעולה אזורי | min |
+ministry-of-strategic-affairs | המשרד לעניינים אסטרטגיים | min | המשרד לעניינים אסטרטגיים והסברה; המשרד לנושאים אסטרטגיים והסברה; המשרד לנושאים אסטרטגיים
+ministry-of-settlements | משרד ההתיישבות והמשימות הלאומיות | min | משרד ההתיישבות
+ministry-of-intelligence | משרד המודיעין | min |
+israel-defense-forces | צבא הגנה לישראל | sec | צה"ל; צהל; צבא ההגנה לישראל; דובר צה"ל
+israel-police | משטרת ישראל | sec | המשטרה; משטרת-ישראל
+israel-prison-service | שירות בתי הסוהר | sec | שב"ס; שרות בתי הסוהר
+fire-and-rescue-authority | הרשות הארצית לכבאות והצלה | sec | כבאות והצלה לישראל; הרשות הארצית לכבאות והצלה לישראל; נציבות כבאות והצלה; כבאות והצלה
+cogat | מתאם פעולות הממשלה בשטחים (מתפ"ש) | sec | מתאם פעולות הממשלה בשטחים (מתפש); מתאם פעולות הממשלה בשטחים; מתפ"ש
+civil-administration | המינהל האזרחי לאזור יהודה ושומרון (מנהא"ז יו"ש) | sec | מינהל אזרחי אזור יהודה ושומרון (מנהא"ז יו"ש); מינהל אזרחי אזור יהודה ושומרון (מנהאז יוש); המנהל האזרחי; המינהל האזרחי; המנהל האזרחי יו"ש; מינהל אזרחי אזור יהודה ושומרון; המנהל האזרחי ליהודה ושומרון; המינהל האזרחי ליהודה ושומרון; מנהל אזרחי אזור יהודה ושומרון
+national-cyber-directorate | מערך הסייבר הלאומי | sec |
+nativ | נתיב | sec | לשכת הקשר נתיב; נתיב - לשכת הקשר
+courts-administration | הנהלת בתי המשפט | jus | הנהלת בתי-המשפט; הרשות השופטת
+rabbinical-courts | הנהלת בתי הדין הרבניים | jus | בתי הדין הרבניים; הנהלת בתי הדין הרבנים
+enforcement-and-collection-authority | רשות האכיפה והגבייה | jus | רשות האכיפה והגביה
+administrator-general | האפוטרופוס הכללי והממונה על ענייני ירושה | jus | האפוטרופוס הכללי והכונס הרשמי; האפוטרופוס הכללי והממונה על ענייני ירושה וחדלות פרעון; האפוטרופוס הכללי
+land-enforcement-authority | הרשות לאכיפה במקרקעין | jus | הרשות לאכיפה במקרקעין - משרד האוצר
+israel-tax-authority | רשות המסים בישראל | unit | רשות המסים; רשות המיסים; רשות המיסים בישראל
+population-and-immigration-authority | רשות האוכלוסין וההגירה | unit | רשות האוכלוסין; רשות האוכלוסין, ההגירה ומעברי הגבול; רשות האוכלוסין וההגירה ומעברי הגבול
+israel-land-authority | רשות מקרקעי ישראל | unit | מינהל מקרקעי ישראל; רמ"י
+water-authority | הרשות הממשלתית למים ולביוב | unit | רשות המים; הרשות הממשלתית למים וביוב; רשות המים והביוב
+civil-service-commission | נציבות שירות המדינה | unit | נש"מ
+planning-administration | מינהל התכנון | unit | מנהל התכנון
+central-bureau-of-statistics | הלשכה המרכזית לסטטיסטיקה | unit | למ"ס; הלמ"ס
+competition-authority | רשות התחרות | unit | רשות התחרות (רשות ההגבלים העסקיים); רשות ההגבלים העסקיים
+capital-market-authority | רשות שוק ההון, הביטוח והחיסכון | unit | רשות שוק ההון , הביטוח והביטחון; רשות שוק ההון; רשות שוק ההון ביטוח וחיסכון
+consumer-protection-authority | הרשות להגנת הצרכן ולסחר הוגן | unit | הרשות להגנת הצרכן; הרשות להגנת הצרכן וסחר הוגן
+government-companies-authority | רשות החברות הממשלתיות | unit | רשות החברות
+bedouin-authority | הרשות לפיתוח והתיישבות הבדואים בנגב | unit | רשות הבדואים; הרשות להסדרת התיישבות הבדואים בנגב; הרשות לפיתוח והתיישבות בדואים בנגב; הרשות לפיתוח והתיישבות הבדואים
+national-civic-service-authority | רשות השירות הלאומי - אזרחי | unit | רשות השירות הלאומי אזרחי; רשות השירות הלאומי-אזרחי; רשות השירות הלאומי; רשות השירות הלאומי - האזרחי
+chief-rabbinate | הרבנות הראשית לישראל | unit | הרבנות הראשית
+survey-of-israel | המרכז למיפוי ישראל | unit | מפ"י
+geological-survey | המכון הגיאולוגי | unit | המכון הגיאולוגי לישראל
+government-printer | המדפיס הממשלתי | unit |
+tkuma-directorate | מנהלת תקומה | unit |
+regulation-authority | רשות האסדרה | unit |
+rambam-hospital | בית חולים רמב"ם | hosp | בית חולים רמבם; הקריה הרפואית רמב"ם; המרכז הרפואי רמב"ם; רמב"ם; בי"ח רמב"ם; המרכז הרפואי רמבם
+sheba-hospital | מרכז רפואי שיבא | hosp | המרכז הרפואי שיבא; שיבא תל השומר; בית חולים שיבא
+ichilov-hospital | המרכז הרפואי ת"א (איכילוב) | hosp | המרכז הרפואי תל אביב; איכילוב; המרכז הרפואי איכילוב; המרכז הרפואי תל-אביב ע"ש סוראסקי; בית חולים איכילוב
+shamir-hospital | המרכז הרפואי יצחק שמיר (אסף הרופא) | hosp | אסף הרופא; המרכז הרפואי שמיר; המרכז הרפואי יצחק שמיר; בית חולים אסף הרופא; בית חולים אסף הרופא (שמיר)
+wolfson-hospital | המרכז הרפואי וולפסון | hosp | בית חולים וולפסון; המרכז הרפואי ע"ש וולפסון; מרכז רפואי וולפסון
+barzilai-hospital | המרכז הרפואי ברזילי | hosp | בית חולים ברזילי; המרכז הרפואי ברזילאי
+bnei-zion-hospital | המרכז הרפואי בני ציון | hosp | בית חולים בני ציון
+hillel-yaffe-hospital | המרכז הרפואי הלל יפה | hosp | בית חולים הלל יפה
+ziv-hospital | המרכז הרפואי זיו | hosp | בית חולים זיו
+galilee-hospital | המרכז הרפואי לגליל | hosp | המרכז הרפואי לגליל המערבי
+tzafon-hospital | מרכז רפואי צפון ע"ש ברוך פדה (פוריה) | hosp | המרכז הרפואי צפון; מרכז רפואי צפון; המרכז הרפואי ע"ש ברוך פדה, פוריה; המרכז הרפואי פוריה; בית חולים פוריה; מרכז רפואי פוריה
+abarbanel | מרכז בריאות הנפש אברבנאל | psy | המרכז לבריאות הנפש אברבנאל
+beer-sheva-mental-health | מרכז בריאות הנפש באר שבע | psy | המרכז לבריאות הנפש באר שבע
+mazor-mental-health | מרכז בריאות הנפש מזור | psy | המרכז הרפואי לבריאות הנפש מזור; המרכז לבריאות הנפש מזור
+jerusalem-mental-health | המרכז הירושלמי לבריאות הנפש | psy |
+lev-hasharon | המרכז הרפואי לבריאות הנפש לב השרון | psy | המרכז הרפואי לבריאות הנפש לב-השרון; המרכז לבריאות הנפש לב השרון; המרכז הרפואי לב השרון
+maale-hacarmel | המרכז הרפואי לבריאות הנפש מעלה הכרמל | psy | המרכז לבריאות הנפש מעלה הכרמל; מעלה הכרמל
+shaar-menashe | המרכז לבריאות הנפש שער מנשה | psy | שער מנשה
+merhavim | מרחבים המרכז הרפואי לטיפול במוח ובנפש באר יעקב נס ציונה | psy | המרכז לבריאות הנפש באר-יעקב נס-ציונה מב"ן (שב"ס); מרחבים - המרכז הרפואי לטיפול במוח ובנפש, באר יעקב נס ציונה; המרכז לבריאות הנפש באר יעקב נס ציונה; המרכז לבריאות הנפש באר יעקב; המרכז הרפואי לבריאות הנפש באר יעקב ( שבס); מרחבים - המרכז הרפואי לטיפול במוח ובנפש, באר יעקב
+shmuel-harofe | בית חולים שמואל הרופא | ger |
+dorot-geriatric | דורות מרכז רפואי לשיקום וגריאטריה נתניה | ger | דורות-מרכז רפואי לשיקום וגריאטריה; דורות
+fliman-geriatric | מרכז גריאטרי פלימן | ger |
+rishon-geriatric | מרכז גריאטרי ראשון לציון | ger |
+shoham-geriatric | מרכז גריאטרי שהם | ger | מרכז גריאטרי שוהם
+educational-television | הטלוויזיה החינוכית הישראלית | unit | טלוויזיה חינוכית
+shipping-and-ports-authority | רשות הספנות והנמלים | unit |

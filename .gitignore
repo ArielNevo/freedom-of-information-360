@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# the source files stay outside the public repository: they hold names of private people and weigh 360MB.
+# data/manifest.json has the address and the fingerprint of each one, and pipeline/fetch.py downloads them again.
+data/raw/
+data/silver/
+data/gold/
+data/private/

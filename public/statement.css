@@ -1,0 +1,6 @@
+@font-face{font-family:"Heebo";src:url(./fonts/heebo-hebrew.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA}
+@font-face{font-family:"Heebo";src:url(./fonts/heebo-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2011-206F}
+:root{--bg:#faf7ef;--ink:#102a43;--link:#2459a6;color-scheme:light}:root[data-theme=dark]{--bg:#0c1c2c;--ink:#eef3f8;--link:#8dbdf2;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 "Heebo",Arial,sans-serif}
+header{background:#102a43;padding:14px 24px}header a{color:#fff;font-weight:700;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:24px}h1{font-size:2.1rem;line-height:1.2}h2{font-size:1.3rem;margin-top:2rem}a{color:var(--link)}:focus-visible{outline:3px solid #e88d54;outline-offset:3px}
