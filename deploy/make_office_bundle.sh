@@ -17,7 +17,7 @@ rsync -a --delete --exclude .DS_Store data/ "$OUT/data/"
 rsync -a --delete docs/ "$OUT/docs/"
 if [ -z "$SKIP_OFFLINE" ]; then
   T="$(mktemp -d)"; cp package.json package-lock.json "$T/"
-  for os in win32 linux; do (cd "$T" && rm -rf node_modules && npm ci --ignore-scripts --no-audit --no-fund --os=$os --cpu=x64 --cache "$OUT/offline/npm-cache" >/dev/null); done
+  for os in win32 linux; do (cd "$T" && rm -rf node_modules && npm ci --ignore-scripts --no-audit --no-fund --os=$os --cpu=x64 --libc=glibc --cache "$OUT/offline/npm-cache" >/dev/null); done
   rm -rf "$T" "$OUT/offline/npm-cache/_logs"
   "${PYTHON:-../.venv/bin/python}" -m pip download -q --only-binary=:all: --platform win_amd64 --python-version 3.13 -d "$OUT/offline/python-wheels" -r pipeline/requirements.txt
 fi
