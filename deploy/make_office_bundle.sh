@@ -14,7 +14,8 @@ PY="${PYTHON:-../.venv/bin/python}"
 [ -n "$NO_DATA" ] || "$PY" -W ignore pipeline/build_library.py "$OUT/app"
 cp deploy/office/{web.config,nginx.conf,Dockerfile,serve.mjs,start-windows.ps1,verify.ps1} "$OUT/server/"; cp deploy/office/start.cmd "$OUT/"
 cp deploy/office/README.md "$OUT/README.md"
-git archive --format=tar HEAD | tar -x -C "$OUT/source"
+# through a temporary folder, so that a file that left the repository also leaves the copy
+A="$(mktemp -d)"; git archive --format=tar HEAD | tar -x -C "$A"; rsync -a --delete "$A/" "$OUT/source/"; rm -rf "$A"
 git bundle create "$OUT/source/repo.bundle" --all
 # left out: pages of an error that were saved under the name of a file, and two old files that nothing reads
 [ -n "$NO_DATA" ] || rsync -a --delete --delete-excluded --exclude .DS_Store --exclude '*.try' --exclude cbs/bycode2021.xlsx --exclude cbs/bycode2023.xlsx --exclude cbs/p_libud_23.xlsx data/ "$OUT/data/"
