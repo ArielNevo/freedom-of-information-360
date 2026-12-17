@@ -16,7 +16,9 @@
 | תלונות והכרזות על הפרה | 2,138 · 434 |
 | תשובות שפורסמו | 15,781 |
 
-יש גם [אזור מחקר](https://arielnevo.github.io/freedom-of-information-360/#/research) עם תשעה כלי ניתוח וקובץ מחקר להורדה, [תובנות מהנתונים](https://arielnevo.github.io/freedom-of-information-360/#/insights) ומפה של כל הארץ, כולל יהודה ושומרון.
+יש גם [אזור מחקר](https://arielnevo.github.io/freedom-of-information-360/#/research) עם תשעה כלי ניתוח וקובץ מחקר להורדה, [תובנות מהנתונים](https://arielnevo.github.io/freedom-of-information-360/#/insights), [ניתוח של מה שמאחורי הממוצע הארצי](https://arielnevo.github.io/freedom-of-information-360/#/deep), [מדידת אפקטיביות](https://arielnevo.github.io/freedom-of-information-360/#/measure), מפה של כל הארץ ו[חמישה סרטונים](https://arielnevo.github.io/freedom-of-information-360/#/films).
+
+הפרויקט נבנה בסיוע מודלי שפה מתקדמים, ולכן מוצע לתקף כל נתון במידע המקורי.
 
 אפשר להוריד הכול כ־CSV או כ־Parquet מהתיקייה [`public/downloads`](public/downloads).
 
@@ -57,6 +59,8 @@ python pipeline/build_all.py
 | [DATA_SOURCES](docs/DATA_SOURCES.md) | מרשם המקורות |
 | [DATA_MODEL](docs/DATA_MODEL.md) · [DATA_DICTIONARY](docs/DATA_DICTIONARY.md) | מבנה הנתונים ומילון השדות |
 | [METHODOLOGY](docs/METHODOLOGY.md) · [METRIC_CATALOG](docs/METRIC_CATALOG.md) | איך מחושב כל מדד |
+| [DEEP_ANALYSIS](docs/DEEP_ANALYSIS.md) | מאחורי הממוצע: ממצאים, שיטה ומגבלות |
+| [FILMS](docs/FILMS.md) | הסרטונים, ומה הופק בבינה מלאכותית |
 | [AVAILABILITY_MATRIX](docs/AVAILABILITY_MATRIX.md) · [DATA_QUALITY](docs/DATA_QUALITY.md) | מה פורסם, מה חסר ומה סותר |
 | [PRIVACY_REVIEW](docs/PRIVACY_REVIEW.md) | בדיקת פרטיות ואבטחה |
 | [RELEASE_CHECKLIST](docs/RELEASE_CHECKLIST.md) · [RELEASE_READINESS](docs/RELEASE_READINESS.md) | לפני פרסום, ומה המצב היום |

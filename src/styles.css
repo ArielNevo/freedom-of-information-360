@@ -326,3 +326,18 @@ fieldset.card{margin:0}
 .footlogo b{display:block;font:800 1.08rem/1.2 var(--sans)}.footlogo span{font-size:.86rem;color:var(--muted)}
 .proj h4{font-size:1.04rem;font-weight:700}.proj p{margin-top:6px;font-size:.95rem}
 .contact{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;background:var(--wash)}
+.pickout{list-style:none;padding:0;margin:10px 0 0;display:grid}.pickout li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:4px 0}
+.pickout label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;flex:1}.pickout input{width:20px;height:20px;flex:none;accent-color:var(--c1)}.pickout small{display:block;color:var(--muted);font-size:.84rem}
+.limit{margin-top:14px;max-width:80ch}
+.kpis{margin-bottom:14px}.learn{list-style:disc;padding-inline-start:22px;margin-bottom:16px}
+
+/* films */
+.film{display:grid;gap:16px;margin-top:8px}.film video{width:100%;max-width:max(320px,calc((100vh - 210px)*16/9));margin:0 auto;height:auto;aspect-ratio:16/9;border-radius:18px;background:#081424;display:block;box-shadow:0 18px 50px rgb(16 42 67/.22)}.film h2{margin-top:2px}.film .fold p+p{margin-top:8px}
+.reel{list-style:none;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.reel.three{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.reel button,.reel a{display:grid;gap:4px;width:100%;text-align:start;background:none;border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none}
+.reel .pic{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:16/9;border:3px solid transparent;background:#081424}.reel img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.reel .pic i{position:absolute;bottom:10px;inset-inline-end:10px;background:var(--gold);color:#102a43;font:700 .9rem var(--sans);padding:4px 12px;border-radius:99px;display:flex;align-items:center;gap:7px;box-shadow:0 3px 14px rgb(8 20 36/.35)}
+.reel .pic i::before{content:'';border:6px solid transparent;border-inline-end:0;border-right:0;border-left:9px solid #102a43}
+.reel [aria-pressed=true] .pic{border-color:var(--gold)}.reel small{color:var(--muted);margin-top:6px}.reel b{font-size:1.06rem;line-height:1.35}
+@media(hover:hover){.reel button:hover img,.reel a:hover img{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.reel img{transition:none}}

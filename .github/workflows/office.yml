@@ -3,7 +3,7 @@ name: Office folder
 on:
   push:
     branches: [main]
-    paths: [deploy/**, package*.json, pipeline/requirements.txt, vite.config.ts, src/pages/Library.tsx, src/lib/library.ts, .github/workflows/office.yml]
+    paths: [deploy/**, package*.json, pipeline/requirements.txt, vite.config.ts, src/pages/Library.tsx, src/lib/library.ts, src/pages/Films.tsx, public/media/*.mp4, tests/e2e/**, .github/workflows/office.yml]
   workflow_dispatch:
 permissions: {contents: read}
 jobs:
@@ -23,15 +23,16 @@ jobs:
       - name: Stand-ins for the library, one of each type
         run: |
           L="$RUNNER_TEMP/office/app/library/sources"; mkdir -p "$L"; for x in pdf xlsx zip md; do echo test > "$L/t.$x"; done
+          echo '{"sources":[],"layers":[],"docs":[]}' > "$L/../library.json"
       - name: nginx in Docker
         run: |
           cd "$RUNNER_TEMP/office"; docker build -q -f server/Dockerfile -t foi360 .; docker run -d --name foi -p 8080:8080 foi360; sleep 3
           docker exec foi nginx -t
           has() { curl -sSI "http://localhost:8080/$1" | tr -d '\r' | tee /dev/stderr | grep -qiE "$2"; }
           has '' '^cache-control: no-cache'; has '' '^x-content-type-options: nosniff'; has "$(cd app; ls assets/*.js | head -1)" '^cache-control: max-age=31536000'; has library/sources/t.pdf '^content-type: application/pdf'
-          has library/sources/t.md '^content-type: text/markdown'; has library/sources/t.xlsx '^content-type: application/vnd'; has downloads/petitions.csv '^content-type: text/csv'; has nothing.html '^HTTP/1.1 404'
+          has library/sources/t.md '^content-type: text/markdown'; has library/sources/t.xlsx '^content-type: application/vnd'; has downloads/petitions.csv '^content-type: text/csv'; has media/guide.mp4 '^content-type: video/mp4'; has media/guide.vtt '^content-type: text/vtt'; has nothing.html '^HTTP/1.1 404'
       - name: Every screen, from nginx
-        run: BASE_URL=http://localhost:8080/ npx playwright test
+        run: BASE_URL=http://localhost:8080/ OFFICE=empty npx playwright test
       - name: Install and build without internet
         run: |
           cd "$RUNNER_TEMP/office/source"; npm ci --ignore-scripts --offline --no-audit --cache ../offline/npm-cache; npm run build:office; diff -rq dist-office ../app | grep -v 'Only in ../app' && exit 1
@@ -59,6 +60,7 @@ jobs:
         run: |
           $p = Start-Process powershell -PassThru -ArgumentList '-ExecutionPolicy','Bypass','-File','C:\foi360\server\start-windows.ps1','-NoBrowser'; Start-Sleep 5
           foreach ($x in @(@('','text/html'),@('data/core.json','application/json'),@('library/sources/t.pdf','application/pdf'))) { $r = Invoke-WebRequest "http://localhost:8360/$($x[0])" -UseBasicParsing; if ($r.StatusCode -ne 200 -or -not "$($r.Headers['Content-Type'])".StartsWith($x[1])) { throw "$x" } else { Write-Host $x 'ok' } }
+          $q = [Net.HttpWebRequest]::Create('http://localhost:8360/media/guide.mp4'); $q.AddRange(100, 199); $a = $q.GetResponse(); if ([int]$a.StatusCode -ne 206 -or $a.ContentLength -ne 100) { throw 'no jumping inside a film' }; $a.Close()
           try { Invoke-WebRequest 'http://localhost:8360/..%5cREADME.md' -UseBasicParsing | Out-Null; throw 'left the folder' } catch { if ("$_" -eq 'left the folder') { throw } }
           Stop-Process $p.Id
       - name: IIS
@@ -67,7 +69,7 @@ jobs:
           icacls C:\foi360\app /grant 'IIS_IUSRS:(OI)(CI)RX' /T /Q | Out-Null; icacls C:\foi360\app /grant 'IUSR:(OI)(CI)RX' /T /Q | Out-Null
           New-Website -Name foi360 -Port 8090 -PhysicalPath C:\foi360\app | Out-Null; Start-Website foi360; Start-Sleep 3
           $js = 'assets/' + (Get-ChildItem C:\foi360\app\assets\*.js)[0].Name
-          foreach ($x in @(@('','Cache-Control','no-cache'),@('','X-Frame-Options','SAMEORIGIN'),@('data/core.json','Content-Type','application/json'),@('downloads/petitions.csv','Content-Type','text/csv'),@('downloads/petitions.parquet','Content-Type','application/octet-stream'),@('library/sources/t.pdf','Content-Type','application/pdf'),@('library/sources/t.md','Content-Type','text/markdown'),@('library/sources/t.xlsx','Content-Type','application/vnd'),@('library/sources/t.zip','Content-Type','application/x-zip'),@($js,'Cache-Control','max-age=31536000'))) {
+          foreach ($x in @(@('','Cache-Control','no-cache'),@('','X-Frame-Options','SAMEORIGIN'),@('data/core.json','Content-Type','application/json'),@('downloads/petitions.csv','Content-Type','text/csv'),@('downloads/petitions.parquet','Content-Type','application/octet-stream'),@('library/sources/t.pdf','Content-Type','application/pdf'),@('library/sources/t.md','Content-Type','text/markdown'),@('media/guide.mp4','Content-Type','video/mp4'),@('media/guide.vtt','Content-Type','text/vtt'),@('library/sources/t.xlsx','Content-Type','application/vnd'),@('library/sources/t.zip','Content-Type','application/x-zip'),@($js,'Cache-Control','max-age=31536000'))) {
             $r = Invoke-WebRequest "http://localhost:8090/$($x[0])" -UseBasicParsing; $v = "$($r.Headers[$x[1]])"; Write-Host $x[0] $x[1] $v; if (-not $v.Contains($x[2])) { throw "$x got $v" } }
       - name: Install and build without internet
         run: |
@@ -75,4 +77,4 @@ jobs:
           python -m venv C:\v; C:\v\Scripts\pip install -q --no-index --find-links ../offline/python-wheels -r pipeline/requirements.txt; if ($LASTEXITCODE) { throw 'pip' }
           C:\v\Scripts\python -c "import openpyxl, pandas, pyarrow, pymupdf, pyogrio, pyproj, shapely, topojson"; if ($LASTEXITCODE) { throw 'import' }
       - name: Every screen, from IIS
-        run: cd C:\foi360\source; $env:BASE_URL = 'http://localhost:8090/'; npx playwright test; if ($LASTEXITCODE) { throw 'screens' }
+        run: cd C:\foi360\source; $env:BASE_URL = 'http://localhost:8090/'; $env:OFFICE = 'empty'; npx playwright test; if ($LASTEXITCODE) { throw 'screens' }

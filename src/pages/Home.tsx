@@ -5,6 +5,8 @@ import { BANDS, groundLabel, LATEST, OUT, SECTOR, useDb, type Db } from '../lib/
 import { delta, fmt, int } from '../lib/format';
 import { insights } from '../lib/insights';
 import { value } from '../lib/metrics';
+import { FILMS, filmTime } from '../lib/films';
+import films from '../films.json';
 import type { NatRow, Sector } from '../lib/types';
 
 const DOORS: [string, string, string, string, string][] = [
@@ -75,6 +77,9 @@ export default function Home() {
         </div>
         <Section title="תובנות מהנתונים" sub={<>ממצאים שחושבו מהנתונים, עם המגבלות של כל אחד. <Link to="/insights">לכל התובנות</Link> · <Link to="/research">לכלים של אזור המחקר</Link></>}>
           <div className="grid g4">{shown.map((i) => <Link key={i.id} className="card find-card" to={`/insights?n=${encodeURIComponent(i.theme)}`}><span className="kicker">{i.theme}</span><h3>{i.title}</h3></Link>)}</div>
+        </Section>
+        <Section title="להכיר את האתר בדקה" sub={<>סרטונים קצרים, עם כתוביות ותמליל. <Link to="/films">לכל הסרטונים</Link></>}>
+          <ul className="reel three">{FILMS.slice(0, 3).map((x) => <li key={x.id}><Link to={`/films?v=${x.id}`}><span className="pic"><img src={`./media/${x.id}.jpg?v=${films[x.id].v}`} alt="" width="640" height="360" loading="lazy" /><i>{filmTime(films[x.id].s)}</i></span><small>{x.kind}</small><b>{x.t}</b></Link></li>)}</ul>
         </Section>
         <Section title="שאלות שאפשר לענות עליהן כאן">
           <div className="chips">{[
