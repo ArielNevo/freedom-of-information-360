@@ -2,8 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const SCREENS = ['/', '/authorities', '/authority/israel-police', '/authority/tel-aviv-yafo', '/compare?ids=ministry-of-health,ministry-of-education,haifa', '/explore', '/explore?r=cluster&c=outcome', '/times', '/refusals', '/complaints', '/complaints?v=viol', '/court', '/court?v=library&q=פרטיות', '/answers', '/answers?q=מצלמות', '/before', '/before?b=ministry-of-health&q=' + encodeURIComponent('זמני המתנה'), '/before?b=haifa', '/before?b=educational-television', '/local', '/local?m=report', '/index', '/lab', '/lab?t=changes', '/lab?t=trends', '/lab?t=corr', '/lab?t=pareto', '/lab?t=clusters', '/lab?t=season', '/lab?t=words', '/local?l=districts', `/local?d=${encodeURIComponent('אזור יהודה והשומרון')}`, '/insights', '/research', '/research?t=change&s=gov', '/research?t=change&m=t30', '/research?t=duel', '/research?t=place', '/research?t=load', '/research?t=money', '/research?t=topics', '/research?t=report', '/research?t=file', '/data', '/method', '/about', '/nothing-here', '/measure', '/measure?t=metric&m=t120p&s=local', '/measure?t=metric&m=requests', '/measure?t=balance&p=3', '/measure?t=body&id=haifa', '/measure?t=claims', '/deep', '/deep?x=ministry-of-education', '/deep?s=local&m=refused&a=2021', '/films', '/films?v=deep', ...(process.env.OFFICE === '1' ? ['/library', '/library?t=find&q=אגרות', '/library?t=layers', '/library?t=docs', '/library?t=docs&d=METRIC_CATALOG.md', '/library?f=excel/2025.xlsx', '/library?f=annual-reports/2025.pdf&q=אגרה', '/library?f=naturalearth/ne_10m_admin_0_map_units.zip'] : [])];
-const open = async (page: Page, path: string) => { await page.goto(`/#${path}`); await expect(page.locator('main h1')).toBeVisible(); await page.waitForLoadState('networkidle'); await expect(page.locator('.load')).toHaveCount(0, { timeout: 20_000 }); };
-function watch(page: Page) { const bad: string[] = []; page.on('pageerror', (e) => bad.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') bad.push(m.text()); }); page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', ''].includes(u.hostname)) bad.push(`outside request: ${r.url()}`); }); return bad; }
+const open = async (page: Page, path: string) => { await page.goto(`./#${path}`); await expect(page.locator('main h1')).toBeVisible(); await page.waitForLoadState('networkidle'); await expect(page.locator('.load')).toHaveCount(0, { timeout: 20_000 }); };
+function watch(page: Page) { const bad: string[] = []; page.on('pageerror', (e) => bad.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') bad.push(m.text()); }); page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', '', new URL(process.env.BASE_URL ?? 'http://localhost/').hostname].includes(u.hostname)) bad.push(`outside request: ${r.url()}`); }); return bad; }
 
 for (const [name, width, height, scheme] of [['desktop', 1280, 900, 'light'], ['phone', 375, 812, 'light'], ['narrow dark', 320, 700, 'dark']] as const) {
   test.describe(name, () => {
@@ -49,13 +49,13 @@ test('every chart has a table with the same data', async ({ page }) => {
 test('downloads are real files', async ({ page }) => {
   await open(page, '/authorities');
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'הורדת Excel' }).click()]); expect(d.suggestedFilename()).toMatch(/\.xlsx$/);
-  for (const f of ['authority_year.csv', 'authority_year.parquet', 'petitions.csv']) { const r = await page.request.get(`/downloads/${f}`); expect(r.ok()).toBe(true); expect((await r.body()).length).toBeGreaterThan(10_000); }
+  for (const f of ['authority_year.csv', 'authority_year.parquet', 'petitions.csv']) { const r = await page.request.get(`./downloads/${f}`); expect(r.ok()).toBe(true); expect((await r.body()).length).toBeGreaterThan(10_000); }
 });
 test('the choice of dark mode is kept', async ({ page }) => {
   await open(page, '/'); const t = () => page.evaluate(() => document.documentElement.dataset.theme), a = await t();
   await page.locator('header button[aria-label*="תצוגה"]').first().click(); const b = await t(); expect(b).not.toBe(a); await page.reload(); expect(await t()).toBe(b);
 });
-test('the accessibility statement opens', async ({ page }) => { const r = await page.goto('/accessibility.html'); expect(r!.ok()).toBe(true); await expect(page.locator('h1')).toHaveText('הצהרת נגישות'); });
+test('the accessibility statement opens', async ({ page }) => { const r = await page.goto('./accessibility.html'); expect(r!.ok()).toBe(true); await expect(page.locator('h1')).toHaveText('הצהרת נגישות'); });
 
 test('the filter of the research area stays when the tool changes', async ({ page }) => {
   await open(page, '/research?s=local'); await page.getByRole('combobox', { name: 'מחוז', exact: true }).selectOption('הצפון'); await page.getByRole('button', { name: 'מי לא דיווח', exact: true }).click();
@@ -89,7 +89,7 @@ test('every film is a real video with captions and a transcript', async ({ page 
   }
 });
 test('the public edition has no library, and the office edition opens its files', async ({ page }) => {
-  if (!process.env.OFFICE) { await page.goto('/#/library'); await expect(page.locator('main h1')).not.toHaveText('ספריית המסמכים'); expect(await (await page.request.get('/library/library.json')).text()).not.toContain('"layers"'); return; }
+  if (!process.env.OFFICE) { await page.goto('./#/library'); await expect(page.locator('main h1')).not.toHaveText('ספריית המסמכים'); expect(await (await page.request.get('/library/library.json')).text()).not.toContain('"layers"'); return; }
   if (process.env.OFFICE === 'empty') { await open(page, '/library'); await expect(page.locator('main h1')).toHaveText('ספריית המסמכים'); return; } // the check in the cloud has no source files
   await open(page, '/data'); await page.getByRole('link', { name: /נתוני חופש המידע|דוח שנתי/ }).first().click(); await expect(page).toHaveURL(/library\?f=/); const a = page.locator('main a.btn').first(); const r = await page.request.get(new URL((await a.getAttribute('href'))!, page.url().split('#')[0]).href); expect(r.ok()).toBe(true); expect((await r.body()).length).toBeGreaterThan(10_000);
 });
