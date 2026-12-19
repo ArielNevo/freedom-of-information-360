@@ -57,7 +57,7 @@ function Profile({ b }: { b: Body }) {
       </PageHead>
       <div className="bar">
         <Select label="שנה" value={y} onChange={(v) => set({ y: v })}><YearOptions years={years} /></Select>
-        <div className="row"><Link className="btn" to={`/compare?ids=${[id, ...p.ids.filter((x) => x !== id).slice(0, 3)].join(',')}`}>השוואה לרשויות דומות</Link><Link className="btn" to={`/answers?b=${id}`}>תשובות שפרסמה</Link><ShareButton /></div>
+        <div className="row"><Link className="btn" to={`/compare?ids=${[id, ...p.ids.filter((x) => x !== id).slice(0, 3)].join(',')}`}>השוואה לרשויות דומות</Link><Link className="btn" to={`/answers?b=${id}`}>תשובות שפרסמה</Link><Link className="btn" to={`/before?b=${id}`}>לפני שמגישים בקשה</Link><ShareButton /></div>
       </div>
       {f?.r == null && <p className="note" style={{ marginBottom: 18 }}>הרשות לא דיווחה על מספר הבקשות ב־{y}. ״לא דווח״ אינו אפס: ייתכן שהוגשו בקשות.</p>}
       {f?.r != null && f.r > 0 && !f.o && <p className="note" style={{ marginBottom: 18 }}>ב־{y} ידוע רק מספר הבקשות. התוצאות וזמני המענה לא פורסמו.{f.sup && ` ${f.sup.why}`}</p>}

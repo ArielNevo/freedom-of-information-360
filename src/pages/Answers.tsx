@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { BarCard } from '../components/Chart';
 import { Facets, HOW, hlRegex, SearchBox, useFacets, useSearch, type FacetDef } from '../components/search';
@@ -60,7 +61,7 @@ function Inner({ data }: { data: File }) {
           <BarCard title="הנושאים" sub="כפי שסומנו באתר gov.il" file="answers-topics" unit="count" rows={lists[3].list.slice(0, 12).map(([k, v]) => ({ key: k, label: k, v, color: 'c3', onClick: () => pick('p', k) }))} />
         </div>
       </Section>
-      <p className="note" style={{ marginTop: 24 }}>לא מצאת? אפשר להגיש בקשה לרשות עצמה. <Ext href="https://www.gov.il/he/Departments/DynamicCollectors/memunim-test">רשימת הממונים על חופש המידע</Ext> · <Ext href="https://www.gov.il/he/pages/fees_foi">האגרות</Ext></p>
+      <p className="note" style={{ marginTop: 24 }}>לא מצאת? אפשר להגיש בקשה לרשות עצמה. <Link to="/before">מה כדאי לדעת לפני שמגישים</Link> · <Ext href="https://www.gov.il/he/Departments/DynamicCollectors/memunim-test">רשימת הממונים על חופש המידע</Ext> · <Ext href="https://www.gov.il/he/pages/fees_foi">האגרות</Ext></p>
     </>
   );
 }

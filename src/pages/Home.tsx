@@ -48,7 +48,7 @@ export default function Home() {
             <h1>מה קורה כשמבקשים מידע מהמדינה?</h1>
             <p className="lead">כמה בקשות הוגשו לכל משרד ולכל רשות מקומית, כמה מהן נענו, כמה זמן זה לקח ומה קרה כשסירבו. ליד כל מספר אפשר לראות מאיזה מסמך הוא נלקח.</p>
             <BodyPicker big label="חיפוש רשות" placeholder="שם של משרד, רשות או יישוב" onPick={(b) => go(`/authority/${b.id}`)} extra={(t) => go(`/answers?q=${encodeURIComponent(t)}`)} />
-            <div className="chips"><span className="small">למשל:</span>{[['משטרת ישראל', '/authority/israel-police'], ['משרד הבריאות', '/authority/ministry-of-health'], ['תל אביב-יפו', '/authority/tel-aviv-yafo'], ['מי עונה הכי מהר?', '/times'], ['תשובות על חינוך', '/answers?q=חינוך']].map(([t, to]) => <Link key={t} className="chip" to={to}>{t}</Link>)}</div>
+            <div className="chips"><span className="small">למשל:</span>{[['משטרת ישראל', '/authority/israel-police'], ['משרד הבריאות', '/authority/ministry-of-health'], ['תל אביב-יפו', '/authority/tel-aviv-yafo'], ['לפני שמגישים בקשה', '/before'], ['מי עונה הכי מהר?', '/times'], ['תשובות על חינוך', '/answers?q=חינוך']].map(([t, to]) => <Link key={t} className="chip" to={to}>{t}</Link>)}</div>
           </div>
           <nav className="doors" aria-label="מה אפשר לבדוק כאן">
             <h2>מה אפשר לבדוק כאן?</h2>
