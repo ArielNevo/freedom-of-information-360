@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
+import { load } from './load';
 import type { Answers, Body, Cases, Catalog, Complaints, Core, Fact, Sector } from './types';
 
 const url = (n: string) => `./data/${n}.json?v=${__DATA_V__}`;
 const cache = new Map<string, Promise<unknown>>();
 export function getJson<T>(n: string): Promise<T> {
-  if (!cache.has(n)) cache.set(n, fetch(url(n), { credentials: 'same-origin' }).then((r) => { if (!r.ok) throw new Error(`${n}: ${r.status}`); return r.json(); }).catch((e) => { cache.delete(n); throw e; }));
+  if (!cache.has(n)) cache.set(n, load(`data/${n}.json`, url(n)).catch((e) => { cache.delete(n); throw e; }));
   return cache.get(n) as Promise<T>;
 }
 

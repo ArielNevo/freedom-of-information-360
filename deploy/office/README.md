@@ -4,7 +4,9 @@
 
 במחשב Windows כדאי להעתיק לנתיב קצר, כמו `C:\foi360`. בתיקייה `offline` יש שמות ארוכים, ונתיב ארוך מדי יעצור את ההעתקה.
 
-**להצצה מהירה:** לחיצה כפולה על `start.cmd`.
+**להצצה מהירה במחשב אחד:** קודם מחלצים את כל התיקייה, ואז לוחצים לחיצה כפולה על `start.cmd`, או על `open-site.html`. האתר נפתח בדפדפן בלי שרת, בלי PowerShell ובלי להתקין דבר.
+
+> **אם הגיע קובץ ZIP:** לא מפעילים את `start.cmd` מתוך ה־ZIP. במצב כזה Windows מוציא רק את הקובץ הזה, ושאר התיקייה חסרה. הודעה כמו `The argument ... to the -File parameter does not exist` או `The folder is not complete here` אומרת בדיוק את זה. לוחצים לחיצה ימנית על ה־ZIP, בוחרים ב־"חלץ הכל" (Extract All), ומפעילים מהתיקייה שחולצה. Google Drive מחלק לפעמים הורדה גדולה לכמה קובצי ZIP, ואז מחלצים את כולם לאותה תיקייה.
 
 ## מה יש בתיקייה
 
@@ -58,19 +60,19 @@ sha256sum -c --quiet MANIFEST.sha256
 
 ## הפעלה
 
-**ניסיון במחשב Windows, בלי להתקין דבר:**
+**במחשב אחד, בלי שרת:** לחיצה כפולה על `start.cmd`, על `open-site.html` או על `app\index.html`. מומלץ Edge או Chrome. Internet Explorer לא יעבוד.
+
+ליד כל קובץ נתונים יש עותק שלו כקובץ `.js` (למשל `core.json.js`). הדפדפן חוסם קריאה של קובצי נתונים מתוך קובץ מקומי, ולכן האתר קורא אותם דרך העותקים האלה. אסור למחוק אותם. מי שמוחק את `app\library` מוחק גם את העותקים שבתוכה, וזה בסדר.
+
+**שרת קטן במחשב אחד** (לא הכרחי): `start.cmd server`, או:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File server\start-windows.ps1
 ```
 
-**ניסיון במחשב שיש בו Node:**
+במחשב שיש בו Node: `node server/serve.mjs`. בשני המקרים האתר נפתח בכתובת `http://localhost:8360`. אם הפורט תפוס, השרת של PowerShell בוחר את הפורט הפנוי הבא.
 
-```bash
-node server/serve.mjs
-```
-
-בשני המקרים האתר נפתח בכתובת `http://localhost:8360`. פתיחה של `index.html` בלחיצה כפולה לא תעבוד, כי הדפדפן חוסם קריאת נתונים מקובץ מקומי.
+**לכל המשרד** צריך שרת אינטרנט פנימי:
 
 **IIS:** יוצרים אתר או יישום, מעתיקים אליו את התוכן של `app`. הקובץ `web.config` כבר בפנים.
 
@@ -94,7 +96,7 @@ npm ci --ignore-scripts --offline --cache ../offline/npm-cache
 npm run build:office
 ```
 
-התוצאה נמצאת ב־`source/dist-office`, ומחליפה את `app`. לסביבת IIS מעתיקים אליה גם את `server/web.config`. הספרייה נבנית בנפרד, בסוף.
+התוצאה נמצאת ב־`source/dist-office`, ומחליפה את `app`. לסביבת IIS מעתיקים אליה גם את `server/web.config`. הספרייה נבנית בנפרד, בסוף. כדי שהאתר ייפתח גם בלי שרת, מריצים בסוף `node deploy/wrap_for_file.mjs dist-office`.
 
 לבניית הנתונים צריך Python 3.13, ולהעתיק את התיקיות שב־`data` אל `source/data`:
 
@@ -119,6 +121,8 @@ python pipeline/build_library.py dist-office
 | nginx בתוך Docker, ב־Linux | הפעלה אמיתית וכל המסכים בדפדפן |
 | IIS ב־Windows Server | הפעלה אמיתית וכל המסכים בדפדפן |
 | השרת הקטן ובדיקת השלמות ב־PowerShell 5.1 | הפעלה אמיתית |
+| פתיחה בלי שרת (`index.html` מתוך התיקייה), ו־`start.cmd` מנתיב עם רווחים ועברית | כל המסכים ב־Chrome ב־Mac וב־Windows |
+| `start.cmd` שהופעל בלי שאר התיקייה, כמו מתוך ZIP | ב־Windows: מופיעה ההוראה לחלץ את התיקייה |
 | התקנה ובנייה של האתר ללא אינטרנט | ב־Windows וב־Linux |
 | בנייה של הנתונים מקובצי המקור, ללא רשת | ב־Mac. התוצאה זהה לקבצים שבאתר |
 

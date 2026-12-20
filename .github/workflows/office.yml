@@ -3,7 +3,7 @@ name: Office folder
 on:
   push:
     branches: [main]
-    paths: [deploy/**, package*.json, pipeline/requirements.txt, vite.config.ts, src/pages/Library.tsx, src/lib/library.ts, src/pages/Films.tsx, public/media/*.mp4, tests/e2e/**, .github/workflows/office.yml]
+    paths: [deploy/**, package*.json, pipeline/requirements.txt, vite.config.ts, src/pages/Library.tsx, src/lib/library.ts, src/lib/load.ts, src/lib/data.ts, src/pages/Films.tsx, public/media/*.mp4, tests/e2e/**, .github/workflows/office.yml]
   workflow_dispatch:
 permissions: {contents: read}
 jobs:
@@ -78,3 +78,15 @@ jobs:
           C:\v\Scripts\python -c "import openpyxl, pandas, pyarrow, pymupdf, pyogrio, pyproj, shapely, topojson"; if ($LASTEXITCODE) { throw 'import' }
       - name: Every screen, from IIS
         run: cd C:\foi360\source; $env:BASE_URL = 'http://localhost:8090/'; $env:OFFICE = 'empty'; npx playwright test; if ($LASTEXITCODE) { throw 'screens' }
+      - name: start.cmd alone, as when it is opened from inside a ZIP, says to extract the folder
+        run: |
+          New-Item -ItemType Directory C:\zip | Out-Null; Copy-Item C:\foi360\start.cmd C:\zip\
+          $out = cmd /c "C:\zip\start.cmd < NUL" 2>&1 | Out-String; Write-Host $out
+          if ($LASTEXITCODE -ne 1 -or $out -notmatch 'Extract All') { throw 'no clear message' }; exit 0
+      - name: The site with no server, from a folder whose name has spaces and Hebrew
+        run: |
+          $dir = 'C:\' + (-join [char[]](0x05D7,0x05D5,0x05E4,0x05E9)) + ' 360'; Copy-Item C:\foi360 $dir -Recurse
+          Remove-Item "$dir\source", "$dir\offline" -Recurse -Force
+          $env:FOI360_NO_BROWSER = '1'; $out = cmd /c "`"$dir\start.cmd`" < NUL" 2>&1 | Out-String; Write-Host $out
+          if ($LASTEXITCODE -or $out -notmatch 'Opening the site') { throw 'start.cmd' }
+          cd C:\foi360\source; $env:FILE_APP = "$dir\app"; $env:OFFICE = 'empty'; $env:BASE_URL = 'http://localhost:8090/'; npx playwright test file; if ($LASTEXITCODE) { throw 'screens as a file' }

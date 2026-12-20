@@ -12,7 +12,9 @@ npm run build:office
 rsync -a --delete dist-office/ "$OUT/app/"; cp deploy/office/web.config "$OUT/app/"
 PY="${PYTHON:-../.venv/bin/python}"
 [ -n "$NO_DATA" ] || "$PY" -W ignore pipeline/build_library.py "$OUT/app"
-cp deploy/office/{web.config,nginx.conf,Dockerfile,serve.mjs,start-windows.ps1,verify.ps1} "$OUT/server/"; cp deploy/office/start.cmd "$OUT/"
+# the data files again as small scripts, so the site also opens with a double click, without a server
+node deploy/wrap_for_file.mjs "$OUT/app"
+cp deploy/office/{web.config,nginx.conf,Dockerfile,serve.mjs,start-windows.ps1,verify.ps1} "$OUT/server/"; cp deploy/office/{start.cmd,open-site.html} "$OUT/"
 cp deploy/office/README.md "$OUT/README.md"
 # through a temporary folder, so that a file that left the repository also leaves the copy
 A="$(mktemp -d)"; git archive --format=tar HEAD | tar -x -C "$A"; rsync -a --delete "$A/" "$OUT/source/"; rm -rf "$A"

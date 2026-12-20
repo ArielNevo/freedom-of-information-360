@@ -1,12 +1,18 @@
 # A first look on a Windows computer, without installing anything.
-# Double click start.cmd, or:  powershell -ExecutionPolicy Bypass -File server\start-windows.ps1
+# start.cmd server, or:  powershell -ExecutionPolicy Bypass -File server\start-windows.ps1
+# Not needed for one computer: start.cmd, or app\index.html, opens the site without any server.
 # It answers only this computer (localhost). For the whole office use IIS (web.config) or nginx.
 param([int]$Port = 8360, [switch]$NoBrowser)
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\app'))
 $types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=utf-8'; '.css'='text/css; charset=utf-8'; '.json'='application/json'; '.svg'='image/svg+xml'; '.png'='image/png'; '.jpg'='image/jpeg'; '.webp'='image/webp'; '.mp4'='video/mp4'; '.vtt'='text/vtt; charset=utf-8'; '.woff2'='font/woff2'; '.csv'='text/csv; charset=utf-8'; '.md'='text/markdown; charset=utf-8'; '.pdf'='application/pdf'; '.zip'='application/zip'; '.xlsx'='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }
-$listener = New-Object Net.HttpListener
-$listener.Prefixes.Add("http://localhost:$Port/")
-$listener.Start()
+if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { Write-Host 'PowerShell is restricted on this computer, so the small server cannot run. Open app\index.html instead.'; exit 1 }
+# the first free port from $Port on
+$listener = $null
+foreach ($p in $Port..($Port + 10)) {
+  $l = New-Object Net.HttpListener; $l.Prefixes.Add("http://localhost:$p/")
+  try { $l.Start(); $listener = $l; $Port = $p; break } catch { $l.Close() }
+}
+if (-not $listener) { Write-Host "No free port between $Port and $($Port + 10). Open app\index.html instead."; exit 1 }
 Write-Host "http://localhost:$Port/   (Ctrl+C to stop)"
 if (-not $NoBrowser) { Start-Process "http://localhost:$Port/" }
 try {

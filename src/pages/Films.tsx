@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AS_FILE, load } from '../lib/load';
 import { Link } from 'react-router-dom';
 import { PageHead, Section, ShareButton, usePageTitle, useQuery } from '../components/ui';
 import lines from '../../video/src/lines.json';
@@ -6,11 +7,23 @@ import { FILMS, filmTime, type Film } from '../lib/films';
 import films from '../films.json';
 
 const src = (id: Film['id'], ext: string) => `./media/${id}.${ext}?v=${films[id].v}`;
+/** opened as a file, a browser loads no captions file: the captions come as a script (src/lib/load.ts) and play from memory */
+function useCaptions(id: Film['id']): string | undefined {
+  const [url, set] = useState<string>();
+  useEffect(() => {
+    if (!AS_FILE) return;
+    let live = true, made = '';
+    load<string>(`media/${id}.vtt`, src(id, 'vtt'), true).then((t) => { if (live) { made = URL.createObjectURL(new Blob([t], { type: 'text/vtt' })); set(made); } }, () => undefined);
+    return () => { live = false; if (made) URL.revokeObjectURL(made); set(undefined); };
+  }, [id]);
+  return AS_FILE ? url : src(id, 'vtt');
+}
 const minutes = (s: number) => (s < 55 ? `${Math.round(s)} שניות` : s < 75 ? 'כדקה' : s < 105 ? 'כדקה וחצי' : 'כשתי דקות');
 
 export default function Films() {
   const [q, set] = useQuery({ v: 'guide' }), f = FILMS.find((x) => x.id === q.v) ?? FILMS[0], play = useRef<HTMLVideoElement>(null), was = useRef(f.id);
   usePageTitle('סרטונים');
+  const captions = useCaptions(f.id);
   useEffect(() => { if (was.current === f.id) return; was.current = f.id; play.current?.scrollIntoView({ block: 'center', behavior: 'instant' }); play.current?.focus(); }, [f.id]);
   const text = Object.entries(lines).filter(([k]) => k[0] === f.k && k !== 'end').map(([k, v]) => [k, v.cap] as const);
   return (
@@ -18,7 +31,7 @@ export default function Films() {
       <PageHead kicker="הנתונים" title="סרטונים">שני מדריכים, ניתוח מעמיק אחד ושני סרטונים קצרים על הרעיון שמאחורי האתר. לכל סרטון יש כתוביות ותמליל מלא.</PageHead>
       <div className="film" aria-live="polite">
         <video key={f.id} ref={play} tabIndex={0} controls playsInline preload="none" poster={src(f.id, 'jpg')} width="1280" height="720" aria-label={f.t}>
-          <source src={src(f.id, 'mp4')} type="video/mp4" /><track kind="captions" src={src(f.id, 'vtt')} srcLang="he" label="עברית" default />
+          <source src={src(f.id, 'mp4')} type="video/mp4" />{captions && <track key={captions} kind="captions" src={captions} srcLang="he" label="עברית" default />}
         </video>
         <div className="row between" style={{ alignItems: 'flex-start' }}>
           <div style={{ flex: '1 1 420px' }}><p className="kicker">{f.kind} · {minutes(films[f.id].s)}</p><h2>{f.t}</h2><p className="muted" style={{ marginTop: 6 }}>{f.s}</p></div>

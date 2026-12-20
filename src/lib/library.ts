@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { load } from './load';
 /** The office edition carries the source files inside the site, in the folder "library". The public site never asks for it */
 export interface LibSource { file: string; pages?: number; scan?: 1; table?: 1; rows?: number }
 export interface Index { sources: LibSource[]; layers: { file: string; title: string; size: number }[]; docs: { file: string; title: string }[] }
@@ -7,7 +8,7 @@ export const libUrl = (p: string) => `./library/${p.split('/').map(encodeURIComp
 
 const cache = new Map<string, Promise<unknown>>();
 export function libFile<T>(p: string, text = false): Promise<T> {
-  if (!cache.has(p)) cache.set(p, fetch(libUrl(p), { credentials: 'same-origin' }).then((r) => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return text ? r.text() : r.json(); }).catch((e) => { cache.delete(p); throw e; }));
+  if (!cache.has(p)) cache.set(p, load(`library/${p}`, libUrl(p), text).catch((e) => { cache.delete(p); throw e; }));
   return cache.get(p) as Promise<T>;
 }
 export function useLib<T>(p: string | null, text = false): { data: T | null; error: boolean } {
