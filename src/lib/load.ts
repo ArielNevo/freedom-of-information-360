@@ -5,7 +5,7 @@
  * `path` is relative to the site, such as "data/core.json"; `url` is the address on a server.
  */
 type Win = Window & { __foi?: (path: string, value: unknown) => void };
-export const AS_FILE = __OFFICE__ && typeof location !== 'undefined' && location.protocol === 'file:';
+export const AS_FILE = typeof __OFFICE__ !== 'undefined' && __OFFICE__ && typeof location !== 'undefined' && location.protocol === 'file:';
 const waiting = new Map<string, (v: unknown) => void>();
 if (AS_FILE) (window as Win).__foi = (path, value) => { waiting.get(path)?.(value); waiting.delete(path); };
 
