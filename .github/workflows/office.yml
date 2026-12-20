@@ -35,8 +35,9 @@ jobs:
         run: BASE_URL=http://localhost:8080/ OFFICE=empty npx playwright test
       - name: Install and build without internet
         run: |
-          cd "$RUNNER_TEMP/office/source"; npm ci --ignore-scripts --offline --no-audit --cache ../offline/npm-cache; npm run build:office; diff -rq dist-office ../app | grep -v 'Only in ../app' && exit 1
-          python -m venv "$RUNNER_TEMP/v"; "$RUNNER_TEMP/v/bin/pip" install -q --no-index --find-links ../offline/python-wheels -r pipeline/requirements.txt; "$RUNNER_TEMP/v/bin/python" -c "import openpyxl, pandas, pyarrow, pymupdf, pyogrio, pyproj, shapely, topojson"
+          mkdir "$RUNNER_TEMP/n"; tar -xf "$RUNNER_TEMP/office/offline/npm.tar" -C "$RUNNER_TEMP/n"; tar -xf "$RUNNER_TEMP/office/offline/python.tar" -C "$RUNNER_TEMP/n"
+          cd "$RUNNER_TEMP/office/source"; npm ci --ignore-scripts --offline --no-audit --cache "$RUNNER_TEMP/n/npm-cache"; npm run build:office; diff -rq dist-office ../app | grep -v 'Only in ../app' && exit 1
+          python -m venv "$RUNNER_TEMP/v"; "$RUNNER_TEMP/v/bin/pip" install -q --no-index --find-links "$RUNNER_TEMP/n/python" -r pipeline/requirements.txt; "$RUNNER_TEMP/v/bin/python" -c "import openpyxl, pandas, pyarrow, pymupdf, pyogrio, pyproj, shapely, topojson"
       - run: rm -rf "$RUNNER_TEMP/office/source/node_modules" "$RUNNER_TEMP/office/source/dist-office" && cd "$RUNNER_TEMP" && tar -cf office.tar office
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: {name: office, path: '${{ runner.temp }}/office.tar', retention-days: 1, compression-level: 0}
@@ -73,8 +74,9 @@ jobs:
             $r = Invoke-WebRequest "http://localhost:8090/$($x[0])" -UseBasicParsing; $v = "$($r.Headers[$x[1]])"; Write-Host $x[0] $x[1] $v; if (-not $v.Contains($x[2])) { throw "$x got $v" } }
       - name: Install and build without internet
         run: |
-          cd C:\foi360\source; npm ci --ignore-scripts --offline --no-audit --cache ../offline/npm-cache; if ($LASTEXITCODE) { throw 'npm' }; npm run build:office; if ($LASTEXITCODE) { throw 'build' }
-          python -m venv C:\v; C:\v\Scripts\pip install -q --no-index --find-links ../offline/python-wheels -r pipeline/requirements.txt; if ($LASTEXITCODE) { throw 'pip' }
+          New-Item -ItemType Directory C:\n | Out-Null; tar -xf C:\foi360\offline\npm.tar -C C:\n; tar -xf C:\foi360\offline\python.tar -C C:\n
+          cd C:\foi360\source; npm ci --ignore-scripts --offline --no-audit --cache C:\n\npm-cache; if ($LASTEXITCODE) { throw 'npm' }; npm run build:office; if ($LASTEXITCODE) { throw 'build' }
+          python -m venv C:\v; C:\v\Scripts\pip install -q --no-index --find-links C:\n\python -r pipeline/requirements.txt; if ($LASTEXITCODE) { throw 'pip' }
           C:\v\Scripts\python -c "import openpyxl, pandas, pyarrow, pymupdf, pyogrio, pyproj, shapely, topojson"; if ($LASTEXITCODE) { throw 'import' }
       - name: Every screen, from IIS
         run: cd C:\foi360\source; $env:BASE_URL = 'http://localhost:8090/'; $env:OFFICE = 'empty'; npx playwright test; if ($LASTEXITCODE) { throw 'screens' }

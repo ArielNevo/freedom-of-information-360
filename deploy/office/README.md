@@ -2,7 +2,7 @@
 
 התיקייה הזו עומדת בפני עצמה. אפשר להעתיק אותה כמו שהיא לדיסק או לשרת פנימי. אין צורך באינטרנט כדי להפעיל את האתר.
 
-במחשב Windows כדאי להעתיק לנתיב קצר, כמו `C:\foi360`. בתיקייה `offline` יש שמות ארוכים, ונתיב ארוך מדי יעצור את ההעתקה.
+במחשב Windows כדאי להעתיק לנתיב קצר, כמו `C:\foi360`. כל הנתיבים בתוך התיקייה קצרים מ־80 תווים, כך שגם חילוץ לתיקיית ההורדות לא יחרוג ממגבלת האורך של Windows.
 
 **להצצה מהירה במחשב אחד:** קודם מחלצים את כל התיקייה, ואז לוחצים לחיצה כפולה על `start.cmd`, או על `open-site.html`. האתר נפתח בדפדפן בלי שרת, בלי PowerShell ובלי להתקין דבר.
 
@@ -17,7 +17,7 @@
 | `server` | הגדרות ל־IIS, ל־nginx ול־Docker, שרת קטן לניסיון ובדיקת שלמות | צוות התשתיות |
 | `source` | כל מה שנמצא במאגר הציבורי ב־GitHub, וקובץ `repo.bundle` עם ההיסטוריה המלאה | צוות הפיתוח |
 | `data` | קובצי המקור, שכבות הביניים ורשימת השמות שהוסרו | מי שבונה את הנתונים מחדש |
-| `offline` | חבילות Node ו־Python להתקנה במחשב ללא אינטרנט | צוות הפיתוח |
+| `offline` | חבילות Node ו־Python להתקנה במחשב ללא אינטרנט, כשני קבצים (`npm.tar`, `python.tar`) | צוות הפיתוח |
 | `docs` | המסמכים | כולם |
 | `MANIFEST.sha256` | טביעת אצבע של כל קובץ, לבדיקה אחרי ההעברה | מי שמעביר |
 
@@ -90,9 +90,14 @@ docker build -f server/Dockerfile -t foi360 .
 
 צריך Node 22 ומעלה. החבילות של Node ושל Python נשמרו ל־Windows ול־Linux במעבד 64 סיביות.
 
-```bash
+החבילות נשמרו כשני קבצים, `offline/npm.tar` ו־`offline/python.tar`, כי בתוכן יש שמות ארוכים מאוד. פותחים אותם רק כשבונים מחדש, לתיקייה עם נתיב קצר, למשל `C:\n`:
+
+```powershell
+mkdir C:\n
+tar -xf offline\npm.tar -C C:\n
+tar -xf offline\python.tar -C C:\n
 cd source
-npm ci --ignore-scripts --offline --cache ../offline/npm-cache
+npm ci --ignore-scripts --offline --cache C:\n\npm-cache
 npm run build:office
 ```
 
@@ -101,7 +106,7 @@ npm run build:office
 לבניית הנתונים צריך Python 3.13, ולהעתיק את התיקיות שב־`data` אל `source/data`:
 
 ```bash
-pip install --no-index --find-links ../offline/python-wheels -r pipeline/requirements.txt
+pip install --no-index --find-links C:\n\python -r pipeline/requirements.txt
 python pipeline/build_all.py
 npm run build:office
 python pipeline/build_library.py dist-office
