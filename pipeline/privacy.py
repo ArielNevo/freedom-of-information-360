@@ -96,7 +96,7 @@ def scrub(text, private_name=None):
                 t = re.sub(rf"(?<![א-תa-zA-Z])([ולבשמהכ]?){re.escape(w)}(?![א-תa-zA-Z])", rf"\1{NAME_GONE}", t)
     for n in EXTRA: t = t.replace(n, NAME_GONE)
     # honorific + name of a person: the role stays, the name goes
-    t = re.sub(rf"(?<![א-ת])((?:[ולבשמהכ]{{0,2}})(?:מר|גב'|גב|גברת|אדון))\s+{NOT_NAME}({WORD}(?:\s+{NOT_NAME}{WORD})?)", rf"\1 {NAME_GONE}", t)
+    t = re.sub(rf"(?<![א-ת])(?!לומר )((?:[ולבשמהכ]{{0,2}})(?:מר|גב'|גב|גברת|אדון))\s+{NOT_NAME}({WORD}(?:\s+{NOT_NAME}{WORD})?)", rf"\1 {NAME_GONE}", t)
     t = re.sub(rf"(?<!שעות )(?<!יום )(?<![א-ת])([ולבשמכ]?ה?מנוחה?)\s+{NOT_NAME}({WORD}(?:\s+{WORD})?)", rf"\1 {NAME_GONE}", t)
     t = re.sub(rf"(?:{WORD}\s+){{1,2}}ז\"ל", NAME_GONE, t)
     t = re.sub(rf"(?:{re.escape(NAME_GONE)}[\s-]*)+", NAME_GONE + " ", t)

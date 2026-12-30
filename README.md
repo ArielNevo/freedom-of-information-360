@@ -14,7 +14,9 @@
 | שנים | 2017–2025 לפי רשות, 2012–2025 ברמה הארצית |
 | עתירות, פסקי דין ופסיקה נבחרת | 2,276 · 1,023 · 531 |
 | תלונות והכרזות על הפרה | 2,138 · 434 |
-| תשובות שפורסמו | 15,781 |
+| תשובות שפורסמו | 15,842 |
+
+בתשובות של משרד המשפטים אפשר לחפש גם בתוך קובצי ה־PDF עצמם (פיילוט). כל תוצאה מצטטת משפט מהמסמך ומקשרת לעמוד שלו ב־gov.il. שמות של אנשים פרטיים הוסרו בזיהוי אוטומטי, וקבצים סרוקים אינם כלולים.
 
 יש גם [אזור מחקר](https://arielnevo.github.io/freedom-of-information-360/#/research) עם תשעה כלי ניתוח וקובץ מחקר להורדה, [תובנות מהנתונים](https://arielnevo.github.io/freedom-of-information-360/#/insights), [ניתוח של מה שמאחורי הממוצע הארצי](https://arielnevo.github.io/freedom-of-information-360/#/deep), [מדידת אפקטיביות](https://arielnevo.github.io/freedom-of-information-360/#/measure), מפה של כל הארץ ו[חמישה סרטונים](https://arielnevo.github.io/freedom-of-information-360/#/films).
 

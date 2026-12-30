@@ -12,7 +12,7 @@ import type { NatRow, Sector } from '../lib/types';
 const DOORS: [string, string, string, string, string][] = [
   ['/authorities', 'authority', 'כל הרשויות', '349 עמודים', '#2459a6'], ['/compare', 'compare', 'השוואה', 'עד 10 רשויות', '#319c9b'], ['/explore', 'explore', 'סייר הנתונים', 'טבלה לפי בחירה', '#f4bf36'],
   ['/times', 'times', 'זמני מענה', 'מי עונה בזמן', '#74b4e8'], ['/refusals', 'refusals', 'סירובים', 'לפי סעיף בחוק', '#e88d54'], ['/complaints', 'complaints', 'תלונות', '2,138 תלונות', '#8c6bb1'],
-  ['/court', 'court', 'בתי משפט', '2,276 עתירות', '#c4523a'], ['/answers', 'answers', 'תשובות', '15,781 פריטים', '#1c7c77'], ['/local', 'local', 'מפת יישובים', '259 רשויות', '#6f8f3a']];
+  ['/court', 'court', 'בתי משפט', '2,276 עתירות', '#c4523a'], ['/answers', 'answers', 'תשובות', '15,842 פריטים', '#1c7c77'], ['/local', 'local', 'מפת יישובים', '259 רשויות', '#6f8f3a']];
 
 const sum = (a?: number[]) => (a ? a.reduce((x, y) => x + y, 0) : 0);
 const share = (a: number[] | undefined, ...i: number[]) => (a ? i.reduce((s, x) => s + a[x], 0) / sum(a) : null);

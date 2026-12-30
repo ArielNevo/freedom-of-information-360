@@ -305,7 +305,7 @@ def answers():
         x = dict(u=r["u"], t=t[:260] or "ללא כותרת", k=k, d=d)
         if o: x["o"] = o
         if r.get("p"): x["p"] = [str(z) for z in r["p"]]
-        if r.get("f"): x["f"] = [[z[0], z[2].lower()] for z in r["f"][:4]]; x["m"] = len(r["f"])
+        if r.get("f"): x["f"] = [[z[0], z[2].lower()] for z in r["f"]]; x["m"] = len(r["f"])
         docs.append(x)
         if body: texts[r["u"]] = body[:800]
         for z in o:

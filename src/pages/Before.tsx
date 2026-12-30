@@ -141,7 +141,7 @@ function Published({ b, term }: { b: Body; term: string }) {
       {mine.length > 0 && <ul className="res" style={{ marginTop: 10 }}>{mine.slice(0, 5).map((i) => { const d = data.docs[i]; return (
         <li key={d.u} className="hit"><h3><Marked text={d.t} re={re} /></h3>{texts?.[d.u] && <p><Marked text={S.quote(i, found.hl)} re={re} /></p>}
           <div className="meta"><span>{dateHe(d.d)}</span>{(d.f ?? []).slice(0, 1).map(([f, ext]) => <Ext key={f} className="btn mini" href={FILE_URL(d.u, f)}>פתיחת הקובץ ({ext.toUpperCase()})</Ext>)}</div></li>); })}</ul>}
-      <p style={{ marginTop: 10 }}><Link to={`/answers?q=${encodeURIComponent(term)}${mine.length ? `&b=${b.id}` : ''}`}>לכל התוצאות במאגר התשובות</Link></p>
+      <p style={{ marginTop: 10 }}><Link to={`/answers?q=${encodeURIComponent(term)}${mine.length ? `&b=${b.id}` : ''}`}>לכל התוצאות במאגר התשובות</Link>{b.id === 'ministry-of-justice' && <> · <Link to={`/answers?in=text&q=${encodeURIComponent(term)}`}>לחפש בתוך קובצי התשובות</Link></>}</p>
       {!mine.length && <p className="small muted" style={{ marginTop: 8 }}>{db.byId.get(b.id)?.group === 'משרד ממשלתי' ? 'לא כל התשובות מתפרסמות במאגר. ' : ''}אם לא מצאתם, זה הזמן להגיש בקשה.</p>}
     </div>
   );

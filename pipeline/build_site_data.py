@@ -64,7 +64,7 @@ def registry():
     for q, n in CX.items(): add(f"complaints/{q}.xlsx", f"דוח תלונות רבעוני, {q[-1]}/{q[:4]}", "תלונות", UNIT, q, f"{G}/{n}", PAGE + f"complaints_report_{q[-1]}_{q[:4]}", "להשוואה", "התלונות נלקחו ממאגר data.gov.il, שכולל גם את התקופה הזו")
     for k, (t, rid) in CK.items():
         add(f"datagov/{k}.json", t, "מאגר פתוח", "משרד הפנים" if k == "municipal_authorities" else UNIT, None, f"https://data.gov.il/api/3/action/datastore_search?resource_id={rid}", "https://data.gov.il/dataset/ofreedom-of-information-report" if k != "municipal_authorities" else "https://data.gov.il/", "להשוואה" if k == "verdicts_2021" else "בשימוש")
-    add("collectors/govil_collectors.json", "מאגר התשובות, מאגר פסקי הדין ורשימת הממונים באתר gov.il", "מאגר תשובות", UNIT, "2000–2026", "", "https://www.gov.il/he/Departments/DynamicCollectors/repository-of-answers", "בשימוש, ללא שמות הממונים", "נאסף מהתצוגה הציבורית של שלושת המאגרים")
+    add("collectors/govil_collectors.json", "מאגר התשובות, מאגר פסקי הדין ורשימת הממונים באתר gov.il", "מאגר תשובות", UNIT, "2000–2026", "", "https://www.gov.il/he/Departments/DynamicCollectors/repository-of-answers", "בשימוש, ללא שמות הממונים", "נאסף מהתצוגה הציבורית של שלושת המאגרים. מאגר התשובות עודכן ב־30.12.2026")
     add("cbs/p_libud_24.xlsx", "הרשויות המקומיות בישראל, 2024", "נתוני רקע", CBS, 2024, "https://www.cbs.gov.il/he/publications/doclib/2019/hamakomiot1999_2017/p_libud_24.xlsx", "https://www.cbs.gov.il/", "בשימוש", "אוכלוסייה 2024; אשכול חברתי־כלכלי לפי מדד 2021")
     add("cbs/bycode2024.xlsx", "קובץ היישובים, 2024", "נתוני רקע", CBS, 2024, "https://www.cbs.gov.il/he/publications/doclib/2019/ishuvim/bycode2024.xlsx", "https://www.cbs.gov.il/", "בשימוש", "מחוז של כל רשות, שמות באנגלית ונקודות מיקום")
     add("govmap/authorities.json", "גבולות שיפוט של הרשויות המקומיות", "נתוני רקע", "המרכז למיפוי ישראל, דרך GovMap", None, "", "https://www.govmap.gov.il/", "בשימוש", "הגבולות פושטו לתצוגה בלבד")
@@ -165,7 +165,9 @@ def quality(C, F, B, J, reg):
     """what we know to be wrong, missing or odd, found by the checks and by reading the files"""
     A = J["answers"]
     q = []
+    M = collections.Counter(f["s"] for f in load(GOLD / "moj.json")["files"])
     add = lambda sev, area, what, effect, how: q.append(dict(sev=sev, area=area, what=what, effect=effect, how=how))
+    add("info", "מאגר התשובות", f"החיפוש בתוך התשובות כולל רק את משרד המשפטים: {M['t']:,} קבצים שנקראו מתוך {sum(M.values()):,}.", f"{M['s']:,} קבצים סרוקים, {M['o']:,} קבצים שאינם PDF, {M['p']:,} צרופות שהן בעיקר רשימות של שמות ו־{M['x']:,} קבצים שהקישור אליהם שבור אינם כלולים בחיפוש הזה.", "המספרים מוצגים ליד תיבת החיפוש. סעיפי החוק זוהו אוטומטית, ואזכור של סעיף אינו תמיד דחייה.")
     none = [f for f in F if f["y"] == 2025 and B[f["id"]]["sector"] == "local" and f.get("s", {}).get("r")]
     add("high", "דיווח", f"{len(none)} רשויות מקומיות לא דיווחו על מספר הבקשות ב־2025.", "הסכום הארצי של הרשויות המקומיות נמוך מהמציאות.", "הרשויות מוצגות כ״לא דווח״ ולא כאפס.")
     add("high", "דיווח", "משרד התחבורה דיווח ב־2025 על 2,422 בקשות, ללא פילוח של התוצאות וזמני המענה.", "הבקשות נספרות בסך הכול (16,896) אך לא בשיעורים, שמחושבים על 14,474 בקשות.", "כך נעשה גם בדוח הרשמי.")
@@ -225,11 +227,11 @@ if __name__ == "__main__":
         if t: d["p"] = t
         else: d.pop("p", None)
     save(PUB / "answers.json", dict(docs=A["docs"], offices=A["offices"], topics=A["topics"]))
-    shutil.copy(GOLD / "answers_text.json", PUB / "answers_text.json")
+    for n in ("answers_text.json", "moj.json", "moj_text.json"): shutil.copy(GOLD / n, PUB / n)
     shutil.copy(GOLD / "geo.json", PUB / "geo.json")
     files = downloads(C, F, B, reg, J)
     save(PUB / "catalog.json", dict(sources=reg, availability=availability(F, B), quality=quality(C, F, B, J, reg), files=files))
-    h = hashlib.sha256(b"".join((PUB / n).read_bytes() for n in ("core.json", "cases.json", "complaints.json", "answers.json", "answers_text.json", "geo.json", "catalog.json"))).hexdigest()[:10]
+    h = hashlib.sha256(b"".join((PUB / n).read_bytes() for n in ("core.json", "cases.json", "complaints.json", "answers.json", "answers_text.json", "moj.json", "moj_text.json", "geo.json", "catalog.json"))).hexdigest()[:10]
     save(PUB / "version.json", dict(v=h, built=dt.date.today().isoformat(), counts=dict(bodies=len(C["bodies"]), facts=len(F), petitions=len(J["petitions"]), verdicts=len(J["verdicts"]), library=len(J["verdict_library"]),
                                                                                          complaints=len(J["complaints"]), violations=len(J["enforcement"]["violations"]), answers=len(A["docs"]), sources=len(reg))))
     save(ROOT / "data/manifest.json", reg, indent=1)

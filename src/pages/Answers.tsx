@@ -1,27 +1,36 @@
 import { Link } from 'react-router-dom';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { BarCard } from '../components/Chart';
 import { Facets, HOW, hlRegex, SearchBox, useFacets, useSearch, type FacetDef } from '../components/search';
-import { BodyLink, Ext, Loading, Marked, PageHead, Section, ShareButton, usePageTitle, useQuery } from '../components/ui';
+import { BodyLink, Ext, Loading, Marked, PageHead, Section, Seg, ShareButton, usePageTitle, useQuery } from '../components/ui';
 import { FILE_URL, useDb, useFile } from '../lib/data';
 import { saveCsv } from '../lib/exporting';
 import { dateHe, int, plural } from '../lib/format';
 import type { AnswerDoc, Answers as File } from '../lib/types';
+import AnswerText from './AnswerText';
 
 const KIND: Record<string, string> = { a: 'תשובות לבקשות', r: 'דוחות התקשרויות', c: 'הסכמי התקשרות', p: 'דוחות והיתרים' };
 
 export default function Answers() {
   usePageTitle('תשובות שפורסמו');
-  const { data, error, retry } = useFile('answers');
+  const { data, error, retry } = useFile('answers'), [q, set] = useQuery({ in: '', q: '', k: 'a', b: '', y: '', p: '', s: '' });
+  // the searched words stay when the place of the search changes; the filters belong to one place and go
+  const where = <Seg label="איפה לחפש" value={q.in === 'text' ? 'text' : ''} onChange={(v) => set({ in: v, k: 'a', b: '', y: '', p: '', s: '' })} options={[['', 'כל הגופים: כותרות ותיאורים'], ['text', 'משרד המשפטים: בתוך התשובות']] as const} />;
   return (
     <div className="wrap page">
       <PageHead kicker="תשובות שפורסמו" title="מישהו כבר ביקש את זה?">גופי הממשלה מפרסמים תשובות לבקשות מידע במאגר אחד באתר gov.il. לפני שמגישים בקשה חדשה כדאי לחפש כאן: ייתכן שהמידע כבר נמסר.</PageHead>
-      {data ? <Inner data={data} /> : <Loading what="רשימת התשובות" error={error} retry={retry} />}
+      {data ? q.in === 'text' ? <AnswerText data={data} where={where} /> : <Inner data={data} where={where} /> : <Loading what="רשימת התשובות" error={error} retry={retry} />}
     </div>
   );
 }
 
-function Inner({ data }: { data: File }) {
+/** the first four files, and the others behind a button: one record has dozens */
+function Files({ d }: { d: AnswerDoc }) {
+  const [all, setAll] = useState(false), f = d.f ?? [];
+  return <>{(all ? f : f.slice(0, 4)).map(([name, ext], k) => <Ext key={`${k}${name}`} className="btn mini" href={FILE_URL(d.u, name)}>{f.length > 1 ? `קובץ ${k + 1}` : 'פתיחת הקובץ'} ({ext.toUpperCase()})</Ext>)}{f.length > 4 && !all && <button type="button" className="cellb" onClick={() => setAll(true)}>ועוד {plural(f.length - 4, 'קובץ אחד', 'קבצים')}</button>}</>;
+}
+
+function Inner({ data, where }: { data: File; where: ReactNode }) {
   const db = useDb(), [q, set] = useQuery({ q: '', k: 'a', b: '', y: '', p: '' }), [n, setN] = useState(25), term = q.q.trim();
   // the full texts are large, so they load with the first search
   const { data: texts, error, retry } = useFile(term ? 'answers_text' : null);
@@ -36,8 +45,8 @@ function Inner({ data }: { data: File }) {
   const others = chosen.k ? lists[0].list.filter(([v]) => v !== chosen.k) : [];
   return (
     <>
-      <div className="card" style={{ marginTop: 20 }}><SearchBox value={q.q} onSearch={(t) => { setN(25); set({ q: t }); }} label="חיפוש בתשובות שפורסמו" placeholder="על מה המידע? למשל: יומן השר, תאונות עבודה" examples={['יומן פגישות', 'אלימות בבתי ספר', 'זמני המתנה', 'איכות האוויר', 'נסיעות לחו״ל']} />
-        <p className="small muted" style={{ marginTop: 10 }}>החיפוש מוצא גם צורות אחרות של המילה. גרשיים מחפשים צירוף מדויק, ומינוס לפני מילה מוציא אותה. החיפוש עובד על הכותרות ועל תיאור הבקשה, ולא על תוכן הקבצים המצורפים.</p></div>
+      <div className="card" style={{ marginTop: 20 }}>{where}<SearchBox value={q.q} onSearch={(t) => { setN(25); set({ q: t }); }} label="חיפוש בתשובות שפורסמו" placeholder="על מה המידע? למשל: יומן השר, תאונות עבודה" examples={['יומן פגישות', 'אלימות בבתי ספר', 'זמני המתנה', 'איכות האוויר', 'נסיעות לחו״ל']} />
+        <p className="small muted" style={{ marginTop: 10 }}>החיפוש מוצא גם צורות אחרות של המילה. גרשיים מחפשים צירוף מדויק, ומינוס לפני מילה מוציא אותה. החיפוש עובד על הכותרות ועל תיאור הבקשה, ולא על תוכן הקבצים המצורפים. בתשובות של משרד המשפטים אפשר לחפש <Link to={`/answers?in=text${term ? `&q=${encodeURIComponent(term)}` : ''}`}>גם בתוך הקבצים</Link>.</p></div>
       <div className="grid side" style={{ marginTop: 18 }}>
         <Facets lists={lists} chosen={chosen} set={pick} />
         <div style={{ minWidth: 0 }}>
@@ -48,7 +57,7 @@ function Inner({ data }: { data: File }) {
                 <h3><Marked text={d.t} re={re} /></h3>
                 {found && texts?.[d.u] && <p><Marked text={S!.quote(i, found.hl)} re={re} /></p>}
                 <div className="meta"><span>{dateHe(d.d)}</span>{(d.o ?? []).map((o) => <span key={o}><BodyLink b={office(o)} /></span>)}{d.k !== 'a' && <span className="tag">{KIND[d.k]}</span>}{(d.p ?? []).slice(0, 3).map((p) => <button key={p} type="button" className="cellb" onClick={() => pick('p', data.topics[p])}>{data.topics[p]}</button>)}</div>
-                <div className="meta">{(d.f ?? []).map(([f, ext], k) => <Ext key={f} className="btn mini" href={FILE_URL(d.u, f)}>{d.f!.length > 1 ? `קובץ ${k + 1}` : 'פתיחת הקובץ'} ({ext.toUpperCase()})</Ext>)}{(d.m ?? 0) > (d.f?.length ?? 0) && <span>ועוד {plural(d.m! - d.f!.length, 'קובץ אחד', 'קבצים')} באתר gov.il</span>}{!d.f && <span>לא צורף קובץ</span>}</div>
+                <div className="meta"><Files d={d} />{!d.f && <span>לא צורף קובץ</span>}</div>
               </li>))}</ul>
             {!rows.length && <div className="empty"><p>לא נמצאו פריטים. אפשר לנסות מילה כללית יותר או להסיר סינון.</p></div>}
             {rows.length > n && <div className="more"><button type="button" className="btn" onClick={() => setN(n + 50)}>להציג עוד</button></div>}

@@ -19,8 +19,9 @@ cp deploy/office/README.md "$OUT/README.md"
 # through a temporary folder, so that a file that left the repository also leaves the copy
 A="$(mktemp -d)"; git archive --format=tar HEAD | tar -x -C "$A"; rsync -a --delete "$A/" "$OUT/source/"; rm -rf "$A"
 git bundle create "$OUT/source/repo.bundle" --all
-# left out: pages of an error that were saved under the name of a file, and two old files that nothing reads
-[ -n "$NO_DATA" ] || rsync -a --delete --delete-excluded --exclude .DS_Store --exclude '*.try' --exclude cbs/bycode2021.xlsx --exclude cbs/bycode2023.xlsx --exclude cbs/p_libud_23.xlsx data/ "$OUT/data/"
+# left out: the PDF files of the ministry's answers and their text before names were removed (1.4GB, the site links to gov.il),
+# pages of an error that were saved under the name of a file, and two old files that nothing reads
+[ -n "$NO_DATA" ] || rsync -a --delete --delete-excluded --exclude .DS_Store --exclude '*.try' --exclude raw/answers_moj --exclude cbs/bycode2021.xlsx --exclude cbs/bycode2023.xlsx --exclude cbs/p_libud_23.xlsx data/ "$OUT/data/"
 rsync -a --delete docs/ "$OUT/docs/"
 # The packages travel as two single files: the npm cache alone has paths of 175 characters, and a long path
 # stops the copy on Windows (260 characters, counting the folder it is copied to). Unpacked only to rebuild.

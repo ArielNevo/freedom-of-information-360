@@ -1032,12 +1032,12 @@
   "reporting_year":"2000–2026",
   "download_url":"",
   "source_url":"https://www.gov.il/he/Departments/DynamicCollectors/repository-of-answers",
-  "downloaded_at":"2026-12-16",
+  "downloaded_at":"2026-12-30",
   "file_format":"json",
-  "size":14258393,
-  "sha256":"91fb649114daa263d0ab79d51d0ca30c2d49528d78828fe4b564a09cf53af7aa",
+  "size":14682801,
+  "sha256":"c5c6832afbc1054c0ada4c731ed6847f07d3d86c8bfc3b627a80aa45f2eb3320",
   "status":"בשימוש, ללא שמות הממונים",
-  "note":"נאסף מהתצוגה הציבורית של שלושת המאגרים"
+  "note":"נאסף מהתצוגה הציבורית של שלושת המאגרים. מאגר התשובות עודכן ב־30.12.2026"
  },
  {
   "source_id":"cbs-p_libud_24",

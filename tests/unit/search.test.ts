@@ -17,7 +17,7 @@ describe('search in the published answers', () => {
   it('an empty or meaningless question brings nothing', () => { expect(S.words('   ').list.length).toBe(0); expect(S.words('זזקקקטטט').list.length).toBe(0); });
 });
 describe('privacy of what is published', () => {
-  const C = json<Cases>('cases'), all = ['core', 'cases', 'complaints', 'answers', 'answers_text', 'catalog'].map((n) => [n, JSON.stringify(json(n))] as const);
+  const C = json<Cases>('cases'), all = ['core', 'cases', 'complaints', 'answers', 'answers_text', 'catalog', 'moj_text'].map((n) => [n, JSON.stringify(json(n))] as const);
   // the official mailbox of the unit is part of some file names on gov.il, and removing it would break the links
   it('no mail address, mobile phone or identity number', () => { for (const [n, s] of all) { expect((s.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi) ?? []).filter((m) => !/_?hofeshmeyda@justice\.gov$/.test(m)), n).toEqual([]); expect(s.match(/(?<![\d/.-])05\d-?\d{7}(?!\d)/g), n).toBeNull(); } });
   it('a private petitioner has no name and no case number', () => { for (const p of C.petitions.filter((x) => x.w === 'אדם פרטי')) { expect(p.o).toBeUndefined(); expect(p.n).toBeUndefined(); } });

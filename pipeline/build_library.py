@@ -14,7 +14,7 @@ from common import ROOT, load
 
 LAYERS = {  # what each file of the middle layers is
     "silver/report_values.json": "כל ערך שנקרא מקובצי Excel השנתיים, עם הגיליון והתא שממנו נלקח", "gold/core.json": "הרשויות והנתונים השנתיים אחרי איחוד השמות", "gold/answers.json": "רשימת התשובות שפורסמו",
-    "gold/answers_text.json": "תקצירי התשובות, כפי שפורסמו", "gold/complaints.json": "התלונות, אחרי הסרת פרטים מזהים", "gold/enforcement.json": "הכרזות על הפרה ודוחות התקשרויות", "gold/petitions.json": "העתירות, אחרי הסרת פרטים מזהים",
+    "gold/answers_text.json": "תקצירי התשובות, כפי שפורסמו", "gold/moj.json": "הקבצים שצורפו לתשובות משרד המשפטים, ומה נקרא מהם", "gold/moj_text.json": "הטקסט של התשובות, אחרי הסרה אוטומטית של שמות ופרטי קשר", "gold/complaints.json": "התלונות, אחרי הסרת פרטים מזהים", "gold/enforcement.json": "הכרזות על הפרה ודוחות התקשרויות", "gold/petitions.json": "העתירות, אחרי הסרת פרטים מזהים",
     "gold/verdicts.json": "טבלת פסקי הדין", "gold/verdict_library.json": "ספריית פסקי הדין המנותחים", "gold/conflicts.json": "ערכים שסותרים זה את זה בין דוחות, ומה נבחר", "gold/coverage.json": "נתוני האוכלוסייה שחוברו לרשויות", "gold/geo.json": "גבולות הרשויות והמחוזות"}
 
 

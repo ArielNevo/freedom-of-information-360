@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 // The office folder opened with a double click on app/index.html, with no server: FILE_APP=<the app folder> npx playwright test file
 const app = process.env.FILE_APP;
-const SCREENS = ['/', '/authorities', '/authority/israel-police', '/compare?ids=ministry-of-health,ministry-of-education,haifa', '/explore', '/times', '/refusals', '/complaints', '/court?q=מצלמות', '/answers?q=מצלמות', '/before?b=ministry-of-health', '/local', '/local?l=districts', '/index', '/lab?t=trends', '/insights', '/research?t=place', '/measure', '/deep', '/films', '/data', '/method', '/about', '/library', ...(process.env.OFFICE === '1' ? ['/library?t=find&q=אגרות', '/library?t=docs', '/library?f=excel/2025.xlsx'] : [])];
+const SCREENS = ['/', '/authorities', '/authority/israel-police', '/compare?ids=ministry-of-health,ministry-of-education,haifa', '/explore', '/times', '/refusals', '/complaints', '/court?q=מצלמות', '/answers?q=מצלמות', '/answers?in=text&q=פוליגמיה', '/before?b=ministry-of-health', '/local', '/local?l=districts', '/index', '/lab?t=trends', '/insights', '/research?t=place', '/measure', '/deep', '/films', '/data', '/method', '/about', '/library', ...(process.env.OFFICE === '1' ? ['/library?t=find&q=אגרות', '/library?t=docs', '/library?f=excel/2025.xlsx'] : [])];
 test.describe('opened as a file, without a server', () => {
   test.skip(!app, 'FILE_APP is not set');
   test.use({ baseURL: undefined });

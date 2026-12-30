@@ -8,7 +8,7 @@ import sys
 from common import ROOT, load
 
 PUB = ROOT / "public/data"
-C, CASES, COMP, ANS, TXT, CAT = (load(PUB / f"{n}.json") for n in ("core", "cases", "complaints", "answers", "answers_text", "catalog"))
+C, CASES, COMP, ANS, TXT, CAT, MOJ, MOJT = (load(PUB / f"{n}.json") for n in ("core", "cases", "complaints", "answers", "answers_text", "catalog", "moj", "moj_text"))
 B, F = {b["id"]: b for b in C["bodies"]}, C["facts"]
 N = {(s, x["y"]): x for s in ("gov", "local") for x in C["national"][s]}
 bad, done = [], 0
@@ -56,7 +56,20 @@ for p in CASES["petitions"]:
     if p["w"] == "אדם פרטי": check("private petitioner has no name or case number", "o" in p or "n" in p, False)
 check("no complainant names", any("שם" in k or "name" in k for r in COMP["rows"] for k in r), False)
 
-# 4. files
+# 4. the text of the answers of the Ministry of Justice
+AD = {d["u"]: d for d in ANS["docs"]}
+PHONES = re.compile(r"(?<!\d)(?:05\d{2} ?- ?\d{6}|0(?:[23489]|[57]\d) ?- ?\d{7}|\d{7} ?- ?0(?:[23489]|[57]\d))(?!\d)")
+for f in MOJ["files"]:
+    k = f'{f["u"]}#{f["i"]}'
+    check(f"{k} belongs to a listed answer", f["u"] in AD and f["i"] < len(AD[f["u"]].get("f", [])), True)
+    if f["s"] != "o": check(f"{k} links to a PDF", AD[f["u"]]["f"][f["i"]][1], "pdf")
+    check(f"{k} has text only when it was read", k in MOJT, f["s"] == "t")
+    for g in f.get("g", []): check(f"{k} section {g} known", g in C["grounds"], True)
+for k, t in MOJT.items():
+    check(f"{k} without contact details", bool(rx.search(t) or PHONES.search(t)) or "@" in t, False)
+    check(f"{k} without a private party", bool(re.search(r"(?:מדינת ישראל|מד\"י) (?:נ'|נגד) (?!\[|אגד|קווים|נתיב אקספרס)[א-ת]", t)), False)
+
+# 5. files
 check("every source has a fingerprint", all(len(s["sha256"]) == 64 for s in CAT["sources"]), True)
 print(f"{done:,} checks, {len(bad)} failed")
 for b in bad[:40]: print("FAIL", b)

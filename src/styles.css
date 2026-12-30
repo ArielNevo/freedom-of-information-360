@@ -211,6 +211,8 @@ td .miss{color:var(--muted);font-size:.85rem}
 .hit h3{overflow-wrap:anywhere}
 .hit p{margin-top:6px;color:var(--ink-2);font-size:.95rem;overflow-wrap:anywhere}
 .hit .meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:.86rem;color:var(--muted);align-items:center}
+.hit .quote{margin:8px 0 0;padding-inline-start:12px;border-inline-start:3px solid var(--line-2);color:var(--ink-2);font-size:.95rem;overflow-wrap:anywhere}
+.card>.seg{margin-bottom:14px}
 .hit .tag{white-space:normal;border-radius:10px}
 mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 2px}
 .sbox{display:flex;gap:8px}.sbox .go{width:auto;flex:none}
